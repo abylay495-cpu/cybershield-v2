@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CyberShield Platform</title>
+<meta name="claude:search" content="CyberShield — үш тілді (қазақ, орыс, ағылшын) киберқауіпсіздік порталы: жоба мақсаты, шабуыл мониторингі, инцидент тіркеу формасы, фишингке тест, құпиясөз тексеру, қаржы калькуляторы және QR-код генераторы. Қараңғы көк фон, көгілдір акцент. Landing page, SOC портал, кибергигиена сайты.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#060b17;--bg2:#0a1224;--panel:#0f1a31;--line:#1d2b4a;--ink:#eaf0fd;--mut:#9aa9c9;--acc:#22d3ee;--blue:#3b82f6;--ok:#10b981;--warn:#f59e0b;--bad:#f43f5e;--vio:#8b5cf6;--r:16px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Inter,sans-serif;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(32px,5.2vw,56px)}
+h2{font-size:clamp(26px,3.4vw,38px)}
+h3{font-size:18px;font-family:Inter,sans-serif;font-weight:700}
+p{margin:0 0 1em}
+a{color:var(--acc)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:88px 0;border-top:1px solid var(--line)}
+section.alt{background:var(--bg2)}
+.lead{color:var(--mut);font-size:17px;max-width:680px}
+.head{margin-bottom:40px}
+.tag{display:inline-block;font:500 13px "JetBrains Mono",monospace;color:var(--acc);background:#22d3ee14;border:1px solid #22d3ee40;border-radius:99px;padding:4px 12px;margin-bottom:14px}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.card p{color:var(--mut);font-size:15px;margin:0}
+.ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;margin-bottom:16px}
+.ico svg{width:24px;height:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:12px;border:1px solid transparent;font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.p{background:var(--acc);color:#04111c}
+.btn.s{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.s:hover{background:var(--panel)}
+.btn.g{background:var(--ok);color:#03150e}
+.btn.d{background:var(--bad);color:#fff}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input,select,textarea{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:#081022;border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:46px}
+textarea{min-height:110px;resize:vertical}
+label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:0 0 6px}
+.f{margin-bottom:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mono{font-family:"JetBrains Mono",monospace}
+.mut{color:var(--mut)}
+.small{font-size:13px}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:50;background:#060b17e6;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:16px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font:700 18px Unbounded,sans-serif;color:var(--ink);text-decoration:none;flex:none}
+.logo b{color:var(--acc)}
+.logo svg{width:34px;height:34px}
+.links{display:flex;gap:2px;margin-left:auto}
+.links a{color:var(--mut);text-decoration:none;font-size:14px;font-weight:500;padding:8px 9px;border-radius:8px;white-space:nowrap}
+.links a:hover,.links a.on{color:var(--ink);background:var(--panel)}
+.lang{display:flex;border:1px solid var(--line);border-radius:10px;padding:3px;flex:none;background:#081022}
+.lang button{font:600 12px Inter,sans-serif;color:var(--mut);background:none;border:0;border-radius:7px;padding:0 10px;min-height:36px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--acc);color:#04111c}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;width:44px;height:44px;cursor:pointer;flex:none}
+@media(max-width:1260px){.links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--bg2);border-bottom:1px solid var(--line);padding:10px 20px}.links.open{display:flex}.links a{padding:12px}.burger{display:block}.navcta{display:none}.lang{margin-left:auto}}
+@media(max-width:420px){.logo{font-size:15px}.logo svg{width:28px;height:28px}.lang button{padding:0 7px}}
+
+/* hero */
+.hero{padding:72px 0 80px;border:0;background:radial-gradient(900px 500px at 85% 10%,#22d3ee1f,transparent 60%),radial-gradient(700px 500px at 0% 100%,#3b82f61a,transparent 60%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+@media(max-width:920px){.hero .wrap{grid-template-columns:1fr}}
+.hero h1 span{color:var(--acc)}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:36px}
+.stats div b{display:block;font:700 26px Unbounded,sans-serif}
+.stats div span{color:var(--mut);font-size:13px}
+.mon{background:linear-gradient(180deg,#0f1a31,#0a1224);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 30px 80px #0008}
+.mon-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:13px}
+.live{display:inline-flex;align-items:center;gap:7px;color:var(--ok);font-weight:600}
+.live:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 #10b98199;animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px #10b98100}100%{box-shadow:0 0 0 0 #10b98100}}
+.radar{position:relative;aspect-ratio:2/1;border-radius:14px;background:#06101f;border:1px solid var(--line);overflow:hidden;margin-bottom:14px}
+.radar svg{width:100%;height:100%;display:block}
+.sweep{transform-origin:50% 100%;animation:sweep 5s linear infinite}
+@keyframes sweep{from{transform:rotate(-90deg)}to{transform:rotate(90deg)}}
+.feed{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:13px}
+.feed li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:9px 12px;background:#081022;border:1px solid var(--line);border-radius:10px;animation:in .4s ease}
+@keyframes in{from{opacity:0;transform:translateY(-6px)}}
+.pill{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.pill.bad{background:#f43f5e22;color:#fb7185}.pill.warn{background:#f59e0b22;color:#fbbf24}.pill.ok{background:#10b98122;color:#34d399}.pill.info{background:#3b82f622;color:#60a5fa}
+
+/* goal */
+.mission{background:var(--acc);color:#04111c;border-radius:24px;padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+@media(max-width:860px){.mission{grid-template-columns:1fr}}
+.mission .tag{color:#04111c;background:#04111c14;border-color:#04111c40}
+.mission h2{margin-bottom:16px}
+.mission p{font-size:17px;margin:0;color:#0b2a36}
+.tasks{list-style:none;counter-reset:t;margin:0;padding:0;display:grid;gap:10px}
+.tasks li{counter-increment:t;display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start;background:#04111c;color:var(--ink);border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.45}
+.tasks li:before{content:counter(t);width:32px;height:32px;border-radius:9px;background:var(--acc);color:#04111c;font-weight:700;display:grid;place-items:center}
+.res b{display:block;font:700 20px Unbounded,sans-serif;color:var(--acc);margin-bottom:8px}
+.sdg{display:flex;gap:16px;align-items:center}
+.sdg i{font-style:normal;flex:none;width:56px;height:56px;border-radius:12px;display:grid;place-items:center;font:700 22px Unbounded,sans-serif;color:#fff}
+
+/* steps */
+.steps{counter-reset:s;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.steps .card{position:relative;padding-top:56px}
+.steps .card:before{counter-increment:s;content:counter(s);position:absolute;top:20px;left:24px;width:28px;height:28px;border-radius:8px;background:var(--acc);color:#04111c;font-weight:700;display:grid;place-items:center;font-size:14px}
+
+/* quiz */
+.quiz{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;align-items:start}
+@media(max-width:920px){.quiz{grid-template-columns:1fr}}
+.mail{background:#f8fafc;color:#0f172a;border-radius:14px;overflow:hidden;font-size:15px}
+.mail-h{padding:14px 18px;border-bottom:1px solid #e2e8f0;font-size:14px;line-height:1.5}
+.mail-h b{color:#0f172a}
+.mail-b{padding:18px}
+.mail-b a{color:#2563eb;text-decoration:underline}
+.prog{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 18px}
+.prog i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.verdict{margin-top:16px;padding:14px 16px;border-radius:12px;font-size:15px;display:none}
+.verdict.show{display:block}
+.verdict.y{background:#10b98118;border:1px solid #10b98155}
+.verdict.n{background:#f43f5e18;border:1px solid #f43f5e55}
+
+/* dashboard */
+.kpi b{display:block;font:700 clamp(28px,3vw,36px) Unbounded,sans-serif;margin-top:6px}
+.kpi span{color:var(--mut);font-size:13px}
+.kpi em{font-style:normal;font-size:13px;font-weight:600}
+.donut-w{display:flex;flex-wrap:wrap;gap:28px;align-items:center}
+.donut{width:190px;aspect-ratio:1;border-radius:50%;position:relative;flex:none}
+.donut:after{content:"";position:absolute;inset:28px;border-radius:50%;background:var(--panel)}
+.donut-c{position:absolute;inset:0;display:grid;place-items:center;z-index:1;text-align:center;font-size:13px;color:var(--mut)}
+.donut-c b{display:block;font:700 28px Unbounded,sans-serif;color:var(--ink)}
+.leg{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:14px}
+.leg li{display:flex;align-items:center;gap:10px}
+.leg i{width:12px;height:12px;border-radius:3px;flex:none}
+.leg b{margin-left:auto;padding-left:16px}
+.bars{display:flex;align-items:flex-end;gap:12px;height:220px;padding-top:10px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;font-size:12px;color:var(--mut)}
+.bar i{width:100%;max-width:52px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--acc),var(--blue));transition:height .8s}
+.bar b{color:var(--ink);font-size:13px}
+
+/* table */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--mut);font-weight:600;font-size:12px;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:12px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+.radios{display:flex;flex-wrap:wrap;gap:8px}
+.radios label{display:flex;align-items:center;gap:8px;margin:0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;cursor:pointer;color:var(--ink);font-weight:500;min-height:44px}
+.radios input{width:auto;min-height:0;accent-color:var(--acc)}
+.radios label:has(input:checked){border-color:var(--acc);background:#22d3ee12}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}}
+
+/* tools */
+.meter{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin:10px 0}
+.meter i{display:block;height:100%;width:0;transition:width .3s,background .3s}
+.checks{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px;font-size:14px}
+.checks li:before{content:"✕";display:inline-block;width:20px;color:var(--bad)}
+.checks li.y:before{content:"✓";color:var(--ok)}
+.out{margin-top:18px;padding:16px;border-radius:12px;background:#081022;border:1px solid var(--line);display:none}
+.out.show{display:block}
+.note{font-size:13px;color:#fbbf24;background:#f59e0b14;border:1px solid #f59e0b40;border-radius:10px;padding:10px 12px;margin-bottom:16px}
+.qr{display:grid;grid-template-columns:1fr 280px;gap:28px;align-items:center}
+@media(max-width:760px){.qr{grid-template-columns:1fr}}
+.qrbox{background:#fff;border-radius:16px;padding:20px;display:grid;place-items:center;aspect-ratio:1;max-width:280px;width:100%;margin:0 auto}
+.qrbox img,.qrbox canvas{max-width:100%;height:auto!important}
+
+/* pricing */
+.price{display:flex;flex-direction:column}
+.price.hot{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 20px 60px #22d3ee1a}
+.price .amt{font:700 32px Unbounded,sans-serif;margin:8px 0 4px}
+.price ul{list-style:none;padding:0;margin:18px 0 24px;display:grid;gap:8px;font-size:15px;color:var(--mut);flex:1}
+.price li:before{content:"✓";color:var(--acc);margin-right:10px;font-weight:700}
+
+/* help */
+.sos{background:linear-gradient(135deg,#3b0a1a,#1a0f2e);border:1px solid #f43f5e55;border-radius:20px;padding:32px;display:grid;grid-template-columns:1.3fr 1fr;gap:32px}
+@media(max-width:860px){.sos{grid-template-columns:1fr}}
+.sos ol{margin:0;padding-left:20px;display:grid;gap:8px}
+.hot-n{display:flex;align-items:center;gap:16px;padding:16px;background:#0006;border-radius:14px;margin-bottom:12px}
+.hot-n b{font:700 28px Unbounded,sans-serif;color:#fb7185;min-width:80px}
+
+/* faq */
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+summary{cursor:pointer;padding:18px 22px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--acc);font-size:22px;line-height:1}
+details[open] summary:after{content:"−"}
+details p{padding:0 22px 18px;color:var(--mut);margin:0}
+
+footer{border-top:1px solid var(--line);padding:48px 0 32px;background:#040812}
+footer .grid{grid-template-columns:2fr repeat(auto-fit,minmax(160px,1fr))}
+footer a{display:block;color:var(--mut);text-decoration:none;font-size:14px;padding:4px 0}
+footer a:hover{color:var(--ink)}
+footer h4{font-size:14px;margin:0 0 10px}
+.copy{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,120px);background:var(--panel);border:1px solid var(--acc);color:var(--ink);padding:14px 20px;border-radius:12px;z-index:99;transition:transform .3s;max-width:calc(100% - 32px);font-size:15px}
+.toast.show{transform:translate(-50%,0)}
+.up{position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:12px;background:var(--panel);border:1px solid var(--line);color:var(--ink);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+.up.show{opacity:1;pointer-events:auto}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.reveal.vis{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="logo" href="#top">
+      <svg viewBox="0 0 40 40" fill="none"><path d="M20 3 6 8.5v10.2C6 27.3 12 34.6 20 37c8-2.4 14-9.7 14-18.3V8.5L20 3Z" fill="#22d3ee22" stroke="#22d3ee" stroke-width="2"/><path d="m13.5 20 4.5 4.5 8.5-9" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Cyber<b>Shield</b>
+    </a>
+    <div class="links" id="links">
+      <a href="#goal" data-t="n_goal"></a>
+      <a href="#threats" data-t="n_threats"></a>
+      <a href="#features" data-t="n_features"></a>
+      <a href="#quiz" data-t="n_quiz"></a>
+      <a href="#dash" data-t="n_dash"></a>
+      <a href="#report" data-t="n_report"></a>
+      <a href="#tools" data-t="n_tools"></a>
+      <a href="#pricing" data-t="n_pricing"></a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="kk" aria-pressed="true">ҚАЗ</button>
+      <button data-lang="ru" aria-pressed="false">РУС</button>
+      <button data-lang="en" aria-pressed="false">ENG</button>
+    </div>
+    <a class="btn p navcta" href="#report" data-t="cta_report"></a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="tag" data-t="h_tag"></span>
+      <h1 data-th="h_title"></h1>
+      <p class="lead" data-t="h_lead"></p>
+      <div class="row">
+        <a class="btn p" href="#report" data-t="h_btn1"></a>
+        <a class="btn s" href="#quiz" data-t="h_btn2"></a>
+      </div>
+      <div class="stats">
+        <div><b data-count="98.4" data-dec="1">0</b><span data-t="st1"></span></div>
+        <div><b data-count="4.2" data-dec="1">0</b><span data-t="st2"></span></div>
+        <div><b data-count="1420">0</b><span data-t="st3"></span></div>
+      </div>
+    </div>
+    <div class="mon">
+      <div class="mon-h"><span class="live" data-t="mon_live"></span><span class="mut mono" id="clock">--:--:--</span></div>
+      <div class="radar">
+        <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMax meet">
+          <defs><linearGradient id="sw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity=".45"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></linearGradient></defs>
+          <g stroke="#1d2b4a" fill="none"><path d="M40 200a160 160 0 0 1 320 0"/><path d="M90 200a110 110 0 0 1 220 0"/><path d="M140 200a60 60 0 0 1 120 0"/><path d="M200 200V40M200 200 87 87M200 200l113-113"/></g>
+          <path class="sweep" d="M200 200 200 40A160 160 0 0 1 250 48Z" fill="url(#sw)"/>
+          <g id="blips"></g>
+          <circle cx="200" cy="200" r="10" fill="#22d3ee"/>
+          <text x="200" y="183" fill="#9aa9c9" font-size="11" text-anchor="middle" font-family="Inter" data-t="mon_you"></text>
+        </svg>
+      </div>
+      <ul class="feed" id="feed"></ul>
+      <p class="small mut" style="margin:10px 0 0" data-t="demo_note"></p>
+    </div>
+  </div>
+</section>
+
+<!-- GOAL -->
+<section id="goal">
+  <div class="wrap">
+    <div class="mission reveal">
+      <div>
+        <span class="tag" data-t="g_tag"></span>
+        <h2 data-t="g_title"></h2>
+        <p data-t="g_lead"></p>
+      </div>
+      <div>
+        <h3 style="margin-bottom:12px" data-t="g_tasks_t"></h3>
+        <ol class="tasks" id="tasks"></ol>
+      </div>
+    </div>
+    <h3 style="margin:44px 0 16px" class="reveal" data-t="g_res_t"></h3>
+    <div class="grid g3" id="results"></div>
+    <h3 style="margin:44px 0 16px" class="reveal" data-t="g_sdg_t"></h3>
+    <div class="grid g2" id="sdg"></div>
+  </div>
+</section>
+
+<!-- THREATS -->
+<section id="threats" class="alt">
+  <div class="wrap">
+    <div class="head reveal"><span class="tag" data-t="t_tag"></span><h2 data-t="t_title"></h2><p class="lead" data-t="t_lead"></p></div>
+    <div class="grid g4" id="threatGrid"></div>
+    <h3 style="margin:48px 0 18px" class="reveal" data-t="aud_title"></h3>
+    <div class="grid g3" id="audGrid"></div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="how">
+  <div class="wrap">
+    <div class="head reveal"><span class="tag" data-t="how_tag"></span><h2 data-t="how_title"></h2></div>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="alt">
+  <div class="wrap">
+    <div class="head reveal"><span class="tag" data-t="f_tag"></span><h2 data-t="f_title"></h2><p class="lead" data-t="f_lead"></p></div>
+    <div class="grid g3" id="featGrid"></div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="wrap quiz">
+    <div class="reveal">
+      <span class="tag" data-t="q_tag"></span>
+      <h2 data-t="q_title"></h2>
+      <p class="lead" data-t="q_lead"></p>
+      <div class="card" style="margin-top:20px">
+        <div class="row" style="justify-content:space-between"><span class="mut small" id="qNum"></span><span class="small"><span data-t="q_score"></span>: <b id="qScore">0</b></span></div>
+        <div class="prog"><i id="qBar" style="width:0"></i></div>
+        <div class="row">
+          <button class="btn g" id="qSafe" data-t="q_safe"></button>
+          <button class="btn d" id="qPhish" data-t="q_phish"></button>
+          <button class="btn s" id="qNext" hidden></button>
+        </div>
+        <div class="verdict" id="qVerdict"></div>
+      </div>
+    </div>
+    <div class="mail" id="mail" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dash" class="alt">
+  <div class="wrap">
+    <div class="head reveal"><span class="tag" data-t="d_tag"></span><h2 data-t="d_title"></h2><p class="lead" data-t="d_lead"></p></div>
+    <div class="grid g4" id="kpis" style="margin-bottom:18px"></div>
+    <div class="grid g2">
+      <div class="card"><h3><span data-t="d_types"></span> <span class="mut small" data-t="d_30"></span></h3><div class="donut-w" style="margin-top:18px"><div class="donut" id="donut"><div class="donut-c"><div><b id="donutTotal">0</b><span data-t="d_center"></span></div></div></div><ul class="leg" id="leg"></ul></div></div>
+      <div class="card"><h3><span data-t="d_month"></span> <span class="mut small">· 2026</span></h3><div class="bars" id="bars"></div></div>
+    </div>
+    <p class="small mut" style="margin-top:14px" data-t="d_note"></p>
+  </div>
+</section>
+
+<!-- REPORT -->
+<section id="report">
+  <div class="wrap">
+    <div class="head reveal"><span class="tag" data-t="r_tag"></span><h2 data-t="r_title"></h2><p class="lead" data-t="r_lead"></p></div>
+    <div class="grid g2">
+      <form class="card" id="incForm" novalidate>
+        <div class="grid g2" style="gap:0 16px">
+          <div class="f"><label for="iName" data-t="l_name"></label><input id="iName" required data-tp="ph_name"></div>
+          <div class="f"><label for="iDep" data-t="l_dep"></label><select id="iDep"></select></div>
+        </div>
+        <div class="f"><label for="iType" data-t="l_type"></label><select id="iType"></select></div>
+        <div class="f"><label data-t="l_sev"></label><div class="radios">
+          <label><input type="radio" name="sev" value="0"><span data-t="sev0"></span></label>
+          <label><input type="radio" name="sev" value="1" checked><span data-t="sev1"></span></label>
+          <label><input type="radio" name="sev" value="2"><span data-t="sev2"></span></label>
+          <label><input type="radio" name="sev" value="3"><span data-t="sev3"></span></label>
+        </div></div>
+        <div class="f"><label for="iDesc" data-t="l_desc"></label><textarea id="iDesc" required data-tp="ph_desc"></textarea></div>
+        <button class="btn p" style="width:100%" data-t="r_send"></button>
+        <p class="small mut" style="margin:12px 0 0" data-t="r_mvp"></p>
+      </form>
+      <div class="card">
+        <div class="row" style="justify-content:space-between;margin-bottom:10px"><h3 style="margin:0" data-t="r_recent"></h3><span class="live small">Live</span></div>
+        <table class="stack"><thead><tr id="incHead"></tr></thead><tbody id="incBody"></tbody></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools" class="alt">
+  <div class="wrap">
+    <div class="head reveal"><span class="tag" data-t="tl_tag"></span><h2 data-t="tl_title"></h2></div>
+    <div class="grid g2">
+      <div class="card">
+        <h3 data-t="pw_title"></h3>
+        <div class="note" data-t="pw_note"></div>
+        <div class="f"><label for="pw" data-t="pw_label"></label><input id="pw" type="text" autocomplete="off" spellcheck="false" data-tp="ph_pw"></div>
+        <div class="meter"><i id="pwBar"></i></div>
+        <div class="row" style="justify-content:space-between"><b id="pwLbl">—</b><span class="small mut" id="pwTime"></span></div>
+        <ul class="checks" id="pwChecks"></ul>
+        <div class="grid g2" style="gap:0 16px;margin-top:20px">
+          <div class="f"><label for="tfa" data-t="tfa_l"></label><select id="tfa"><option value="1" data-t="tfa_on"></option><option value="0" data-t="tfa_off"></option></select></div>
+          <div class="f"><label for="clicks" data-t="clicks_l"></label><input id="clicks" type="number" min="0" value="0"></div>
+        </div>
+        <button class="btn p" id="secBtn" data-t="sec_btn"></button>
+        <div class="out" id="secOut"></div>
+      </div>
+      <div class="card">
+        <h3 data-t="fin_title"></h3>
+        <p style="margin-bottom:18px" data-t="fin_lead"></p>
+        <div class="f"><label for="inc" data-t="inc_l"></label><input id="inc" type="number" min="0" placeholder="350000"></div>
+        <div class="f"><label for="exp" data-t="exp_l"></label><input id="exp" type="number" min="0" placeholder="220000"></div>
+        <div class="f"><label for="goalPct" data-t="goal_l"></label><input id="goalPct" type="number" min="0" max="100" placeholder="20"></div>
+        <button class="btn g" id="finBtn" data-t="fin_btn"></button>
+        <div class="out" id="finOut"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <div class="qr">
+        <div>
+          <h3 data-t="qr_title"></h3>
+          <p style="margin-bottom:18px" data-t="qr_lead"></p>
+          <div class="f"><label for="qrIn" data-t="qr_in_l"></label><input id="qrIn" value="https://abylay495-cpu.github.io/cybershield/"></div>
+          <div class="row"><button class="btn p" id="qrDl" data-t="qr_dl"></button><button class="btn s" id="qrReset" data-t="qr_reset"></button></div>
+          <p class="small mut" id="qrMsg" style="margin:12px 0 0"></p>
+        </div>
+        <div class="qrbox" id="qrBox"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="head reveal"><span class="tag" data-t="p_tag"></span><h2 data-t="p_title"></h2><p class="lead" data-t="p_lead"></p></div>
+    <div class="grid g3" id="priceGrid"></div>
+  </div>
+</section>
+
+<!-- SOS -->
+<section id="sos" class="alt">
+  <div class="wrap">
+    <div class="sos reveal">
+      <div>
+        <span class="tag" style="color:#fb7185;border-color:#f43f5e66;background:#f43f5e14" data-t="s_tag"></span>
+        <h2 data-t="s_title"></h2>
+        <ol id="sosSteps"></ol>
+      </div>
+      <div>
+        <div class="hot-n"><b>1400</b><div><strong>KZ-CERT</strong><br><span class="small mut" data-t="cert_d"></span></div></div>
+        <div class="hot-n"><b>102</b><div><strong data-t="police_t"></strong><br><span class="small mut" data-t="police_d"></span></div></div>
+        <a class="btn p" href="#report" style="width:100%" data-t="s_btn"></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap" style="max-width:860px">
+    <div class="head reveal" style="text-align:center"><span class="tag">FAQ</span><h2 data-t="fq_title"></h2></div>
+    <div id="faqList"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <a class="logo" href="#top" style="padding:0;margin-bottom:12px"><svg viewBox="0 0 40 40" fill="none"><path d="M20 3 6 8.5v10.2C6 27.3 12 34.6 20 37c8-2.4 14-9.7 14-18.3V8.5L20 3Z" fill="#22d3ee22" stroke="#22d3ee" stroke-width="2"/><path d="m13.5 20 4.5 4.5 8.5-9" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Cyber<b>Shield</b></a>
+        <p class="small mut" style="max-width:340px" data-t="ft_desc"></p>
+        <div id="contacts" class="small"></div>
+      </div>
+      <div><h4 data-t="ft_platform"></h4><a href="#goal" data-t="n_goal"></a><a href="#features" data-t="n_features"></a><a href="#dash" data-t="n_dash"></a><a href="#report" data-t="cta_report"></a><a href="#pricing" data-t="n_pricing"></a></div>
+      <div><h4 data-t="ft_tools"></h4><a href="#quiz" data-t="n_quiz"></a><a href="#tools" data-t="pw_title"></a><a href="#tools" data-t="fin_title"></a><a href="#tools" data-t="qr_title"></a></div>
+      <div><h4 data-t="ft_help"></h4><a href="#sos" data-t="s_tag"></a><a href="#faq">FAQ</a></div>
+    </div>
+    <div class="copy"><span>© 2026 CyberShield Platform</span><span data-t="ft_made"></span></div>
+  </div>
+</footer>
+
+<button class="up" id="up" aria-label="Up">↑</button>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+/* ====== ӨЗІҢІЗДІҢ БАЙЛАНЫСТАРЫҢЫЗДЫ ОСЫНДА ЖАЗЫҢЫЗ / ВПИШИТЕ КОНТАКТЫ ====== */
+const CONFIG = {
+  email: '',      // 'cybershield@mail.kz'
+  telegram: '',   // 'https://t.me/cybershield'
+  phone: ''       // '+7 700 000 00 00'
+};
+const SITE = 'https://abylay495-cpu.github.io/cybershield/';
+
+/* =================== ТІЛДЕР / ЯЗЫКИ / LANGUAGES =================== */
+const T = {
+kk: {
+  n_goal:'Мақсат', n_threats:'Қауіптер', n_features:'Мүмкіндіктер', n_quiz:'Фишинг тест', n_dash:'Аналитика', n_report:'Инцидент', n_tools:'Құралдар', n_pricing:'Тарифтер', cta_report:'Инцидент тіркеу',
+  h_tag:'● MVP · Ақпараттық қауіпсіздік жүйесі', h_title:'Бизнесіңізді кибершабуылдан <span>бір платформада</span> қорғаңыз',
+  h_lead:'CyberShield — инциденттерді тіркеу, қауіп деңгейін бағалау, нақты уақыттағы аналитика және қызметкерлерді оқыту бір жерде. Шағын және орта бизнеске арналған.',
+  h_btn1:'Инцидентті тіркеу', h_btn2:'Фишингке тест тапсыру →', st1:'Қорғаныс деңгейі, %', st2:'Орташа жауап, минут', st3:'Бұғатталған шабуыл',
+  mon_live:'Тікелей мониторинг', mon_you:'Сіздің желіңіз', demo_note:'Демо деректер: мысал ретінде көрсетілген.',
+  g_tag:'Жобаның мақсаты', g_title:'Әр компанияға қолжетімді киберқорғаныс',
+  g_lead:'Мақсатымыз — Қазақстандағы шағын және орта бизнестің киберқауіпсіздік деңгейін арттыру. Біз инциденттерді жедел тіркеуді, тәуекелді бағалауды және қызметкерлерді фишингті тануға үйретуді бір тегін платформаға біріктіреміз.',
+  g_tasks_t:'Міндеттер',
+  tasks:['Инциденттерді тіркеу мен бақылаудың бірыңғай жүйесін құру','Тәуекел деңгейін автоматты бағалауды енгізу','Қызметкерлерді фишинг пен әлеуметтік инженерияны тануға үйрету','Цифрлық және қаржылық сауаттылыққа тегін құралдар беру'],
+  g_res_t:'Күтілетін нәтиже',
+  results:[['Жылдам жауап','Инцидент туралы хабар бірден жауапты маманға жетеді, жауап беру уақыты қысқарады.'],['Саналы қызметкер','Тренажерден өткен қызметкерлер фишинг хатқа сирек алданады.'],['Толық көрініс','Басшылық компанияның қауіпсіздік жағдайын бір экраннан көреді.']],
+  g_sdg_t:'БҰҰ Тұрақты даму мақсаттарымен байланыс',
+  sdg:[['4','#c5192d','Сапалы білім','Кибергигиена мен цифрлық сауаттылыққа оқыту.'],['9','#fd6925','Индустрия, инновация және инфрақұрылым','Бизнестің цифрлық инфрақұрылымын қорғау.']],
+  t_tag:'Мәселе', t_title:'Бизнеске қауіп төндіретін 4 негізгі шабуыл', t_lead:'Шабуылдардың көбі техникадан емес, адамнан басталады. Сондықтан платформа қорғаныс пен оқытуды біріктіреді.',
+  threats:[['Фишингтік шабуылдар','Банк, пошта немесе басшы атынан жалған хат жіберіп, құпиясөз бен карта деректерін ұрлау.'],['Зиянды бағдарлама','Вирустар мен шифрлаушы трояндар файлдарды бұғаттап, төлем талап етеді.'],['DDoS шабуылдары','Серверге жалған трафик жіберіп, сайт пен онлайн-сервистерді тоқтату.'],['Ішкі қауіптер','Қызметкердің абайсыздығынан немесе әдейі әрекетінен деректердің сыртқа шығуы.']],
+  aud_title:'Кімге арналған',
+  aud:[['АҚ мамандары мен IT әкімшілер','Инфрақұрылымды бақылау және инциденттерді жедел тіркеу.'],['Шағын және орта бизнес иелері','Қымбат SOC жалдамай-ақ компанияның қауіпсіздігін бақылау.'],['Қолдау көрсету топтары','Қызметкерлерден түскен шағымдарды бір жүйеде өңдеу.']],
+  how_tag:'Қалай жұмыс істейді', how_title:'Инциденттен шешімге дейін — 4 қадам',
+  steps:[['Тіркеу','Қызметкер күдікті оқиғаны форма арқылы 1 минутта хабарлайды.'],['Бағалау','Жүйе инцидент түрі мен маңыздылығына қарай тәуекел деңгейін береді.'],['Әрекет','Жауапты маманға хабарлама келеді, статус «Өңделуде» болады.'],['Талдау','Барлық деректер дашбордқа түсіп, апталық есеп жасалады.']],
+  f_tag:'Шешім', f_title:'CyberShield модульдері', f_lead:'Әр модуль жеке жұмыс істейді, бірақ деректер бір дашбордқа жиналады.',
+  feats:[['Инциденттер журналы','Әр өтінім автоматты нөмір, уақыт және статус алады.'],['Тәуекел скорингі','Төмен, орташа, жоғары және критикалық деңгейлер бойынша бағалау.'],['Нақты уақыт аналитикасы','Шабуыл динамикасы мен инцидент үлесі интерактивті графиктерде.'],['Кибергигиена тренажері','Фишингті тану бойынша тест пен түсіндірмелер.'],['Құпиясөз аудиті','Беріктігін және бұзуға кететін уақытты бағалау.'],['Шұғыл көмек','Шабуыл кезіндегі нұсқаулық және KZ-CERT байланысы.']],
+  q_tag:'Интерактивті симулятор', q_title:'Фишинг хатты таныйсыз ба?', q_lead:'Нақты өмірге ұқсас 6 хатты қараңыз. Әрқайсысы — қауіпсіз бе, әлде фишинг пе? Жауаптан кейін түсіндірме шығады.',
+  q_score:'Ұпай', q_safe:'Қауіпсіз', q_phish:'Фишинг', q_num:'Сұрақ {i} / {n}', q_next:'Келесі →', q_result:'Нәтижені көру', q_restart:'Қайта бастау',
+  q_right:'Дұрыс!', q_wrong:'Қате.', q_is:'Бұл —', q_isP:'фишинг', q_isS:'қауіпсіз хат', q_from:'Кімнен', q_subj:'Тақырып',
+  q_end:['Тамаша! Сіз фишингті сенімді танисыз.','Жақсы, бірақ кейбір белгілерді қайталаңыз.','Абай болыңыз — кибергигиена курсы сізге пайдалы.'],
+  quiz:[
+    ['Шотыңыз бұғатталды!','Құрметті клиент! Күдікті әрекетке байланысты картаңыз 24 сағатқа бұғатталды. Растау үшін <a>kaspi-verify.top/login</a> сілтемесіне өтіп, карта нөмірі мен CVV енгізіңіз.','Домен ресми емес (.top), шұғылдық тудырады және CVV сұрайды. Банк ешқашан CVV сұрамайды.'],
+    ['Жаңа құрылғыдан кіру','Сіздің аккаунтыңызға Windows құрылғысынан кірді. Егер бұл сіз болсаңыз, ештеңе істеудің қажеті жоқ. Болмаса, аккаунт параметрлерінен тексеріңіз.','Ресми домен, сілтемеге өтуді талап етпейді, деректер сұрамайды. Бұл қалыпты хабарлама.'],
+    ['Шұғыл! Төлем керек','Сәлем, қазір кеңестемін, қоңырау шала алмаймын. Серіктеске бүгін 2 400 000 ₸ аудару керек, реквизиттерді тіркедім. Ешкімге айтпа, кейін түсіндіремін.','CEO-алаяқтық: жеке Gmail, құпиялылық пен асығыстық, ақша аудару талабы. Басшымен басқа арна арқылы растаңыз.'],
+    ['Желтоқсан айының демалыс кестесі','Әріптестер, жаңа жылдық демалыс кестесі ішкі порталда жарияланды. Сұрақтар болса, HR бөліміне жазыңыз.','Компанияның ішкі домені, тіркеме мен күдікті сілтеме жоқ, ештеңе талап етпейді.'],
+    ['Сәлемдемеңіз жеткізілмеді','Мекенжай толық емес болғандықтан, сәлемдеме қоймада тұр. Қайта жеткізу үшін 450 ₸ төлеңіз: <a>kazpost-track.info/pay</a>','Ресми емес домен, күтпеген шағын төлем — карта деректерін ұрлаудың классикалық тәсілі.'],
+    ['Құпиясөзіңіздің мерзімі бітеді','Құпиясөзді сақтау үшін тіркелген <b>Password_Update.html</b> файлын ашып, ағымдағы құпиясөзді енгізіңіз.','HTML-тіркеме арқылы құпиясөз сұрау — фишинг. Жіберуші жалған болуы мүмкін; IT ешқашан құпиясөз сұрамайды.']
+  ],
+  quizFrom:['Kaspi Bank','Google','Директор Ахметов','HR бөлімі','Kazpost','IT қолдау'],
+  d_tag:'Нәтижелер', d_title:'Фишинг — барлық инциденттің 42%-ы', d_lead:'Соңғы 30 күндегі жүйе статистикасы. Шабуылдар маусымда шыңына жетті, бірақ бұғаттау деңгейі 98%-дан жоғары сақталды.',
+  d_types:'Инцидент түрлері', d_30:'· 30 күн', d_center:'инцидент', d_month:'Айлық шабуылдар', d_note:'Дашбордтағы сандар — MVP үшін мысал деректер.',
+  types4:['Фишинг','Зиянды ПО','DDoS','Ішкі қауіп'], months:['Қаң','Ақп','Нау','Сәу','Мам','Мау'],
+  kpis:[['Қорғаныс деңгейі','+1.2%'],['Тіркелген инциденттер','30 күнде'],['Шешілген өтінімдер','92%'],['Орташа жауап уақыты','−0.8 мин']], min:'мин',
+  r_tag:'Кері байланыс', r_title:'Инцидентті тіркеу', r_lead:'Күдікті хат, вирус немесе бөтен кіру байқадыңыз ба? Форманы толтырыңыз — өтінім журналға бірден түседі.',
+  l_name:'Аты-жөні', ph_name:'Мысалы: Айгерім С.', l_dep:'Бөлім', deps:['Бухгалтерия','IT бөлімі','Сату','Басшылық','Басқа'],
+  l_type:'Инцидент түрі', itypes:['Фишингтік хат','Зиянды файл / вирус','Аккаунтқа бөтен кіру','Деректердің жылыстауы','Сайт / сервер істемейді'],
+  l_sev:'Маңыздылық деңгейі', sev0:'Төмен', sev1:'Орташа', sev2:'Жоғары', sev3:'Критикалық',
+  l_desc:'Сипаттама', ph_desc:'Не болды? Қашан? Қандай файл немесе сілтеме?', r_send:'Өтінімді жіберу', r_mvp:'MVP режимі: өтінімдер осы браузерде сақталады.',
+  r_recent:'Соңғы инциденттер', th:['Уақыт','Қызметкер','Түрі','Деңгей','Статус'], status:['Жаңа','Өңделуде','Шешілді'], yesterday:'Кеше',
+  tl_tag:'Тегін құралдар', tl_title:'Қауіпсіздік және қаржы калькуляторлары',
+  pw_title:'Құпиясөз беріктігін тексеру', pw_note:'Нақты құпиясөзіңізді енгізбеңіз — ұқсас мысал жазыңыз. Тексеру тек браузерде жүреді, ешқайда жіберілмейді.',
+  pw_label:'Құпиясөз мысалы', ph_pw:'Мысалы: Turan2026!#',
+  pwc:['8+ таңба','12+ таңба (ұсынылады)','Бас әріп','Кіші әріп','Сан','Арнайы таңба (!@#…)','Жиі кездесетін құпиясөз емес'],
+  pwl:['Өте әлсіз','Әлсіз','Орташа','Мықты','Өте мықты'], crack:'Бұзу уақыты ≈ ',
+  tu:['бірден','сек','мин','сағ','күн','жыл','мыңдаған жылдар'],
+  tfa_l:'Екі факторлы аутентификация (2FA)', tfa_on:'Қосулы', tfa_off:'Өшірулі', clicks_l:'Күдікті сілтемелерге өту (айына)', sec_btn:'Қорғаныс индексін есептеу',
+  sec_idx:'Қорғаныс индексі', sec_lv:'Деңгей', secL:['Жоғары','Орташа','Төмен'],
+  secTip:['Тамаша! Әдеттеріңізді сақтаңыз.','Құпиясөзді ұзартып, күдікті сілтемелерден сақ болыңыз.','2FA қосыңыз — бұл қорғанысты бірден күшейтеді.','Құпиясөзді ауыстырып, 2FA қосып, фишинг тестінен өтіңіз.'],
+  fin_title:'Қаржылық баланс калькуляторы', fin_lead:'Айлық кіріс, шығыс және жинақ мақсатыңызды енгізіңіз.',
+  inc_l:'Айлық кіріс, ₸', exp_l:'Айлық шығыс, ₸', goal_l:'Жинақ мақсаты, % кірістен', fin_btn:'Балансты есептеу',
+  fr:['Айлық қалдық','Жинақ мақсаты','Жинақ деңгейі','Жылына жинақ'],
+  fTip:['Шығыс кірістен асып тұр. Міндетті емес шығындарды қысқартыңыз.','Мақсатқа жетіп тұрсыз. Артық қаражатты резерв қорына салыңыз.','Мақсатқа жету үшін айына тағы {x} үнемдеу керек.'],
+  qr_title:'QR-код генераторы', qr_lead:'Сайтқа, Google Forms немесе кез келген сілтемеге QR-код жасаңыз. Плакатқа, визиткаға немесе таныстыруға ыңғайлы.',
+  qr_in_l:'Сілтеме немесе мәтін', qr_dl:'PNG жүктеп алу', qr_reset:'Сайт сілтемесін қою', qr_hint:'Жүктелмесе: QR суретін оң жақпен басып, «Сақтау» таңдаңыз.', qr_fail:'QR кітапханасы жүктелмеді',
+  p_tag:'Тарифтер', p_title:'Компания көлеміне сай жоспар', p_lead:'MVP кезеңіндегі болжамды бағалар.', p_pop:'Танымал', p_go:'Бастау', p_contact:'Байланысу',
+  plans:[['Старт','Тегін','Жеке тұлғалар мен шағын командаларға',['5 қолданушыға дейін','Инцидент журналы','Фишинг тесті','Құпиясөз аудиті']],['Бизнес','15 000 ₸','айына, 50 қолданушыға дейін',['Старт жоспарындағы бәрі','Тәуекел скорингі','Толық аналитика дашборды','Апталық PDF есеп','Telegram хабарламалары']],['Enterprise','Келісім','ірі ұйымдар мен мекемелерге',['Шексіз қолданушы','Жеке сервер (on-premise)','SIEM жүйелерімен интеграция','24/7 қолдау','Қызметкерлерді оқыту']]],
+  s_tag:'Шұғыл көмек', s_title:'Шабуылға ұшырадыңыз ба? Алғашқы 5 қадам',
+  sos:['Құрылғыны интернеттен ажыратыңыз (Wi-Fi, кабель).','Ештеңені өшірмеңіз және жоймаңыз — дәлелдер сақталсын.','Басқа құрылғыдан құпиясөздерді ауыстырып, 2FA қосыңыз.','Банкке хабарласып, карталарды уақытша бұғаттаңыз.','Инцидентті тіркеп, мамандарға хабарлаңыз.'],
+  cert_d:'Қазақстанның компьютерлік инциденттерге әрекет ету қызметі', police_t:'Полиция', police_d:'Алаяқтық пен ақша ұрлығы туралы арыз', s_btn:'Платформада тіркеу',
+  fq_title:'Жиі қойылатын сұрақтар',
+  faq:[['CyberShield деген не?','Шағын және орта бизнеске арналған киберқауіпсіздік порталы: инциденттерді тіркеу, тәуекелді бағалау, аналитика және қызметкерлерді оқыту бір жерде.'],['Жобаның мақсаты қандай?','Қазақстандағы шағын және орта бизнестің киберқауіпсіздік деңгейін арттыру және қызметкерлердің цифрлық сауаттылығын көтеру.'],['Құпиясөз тексергенде деректерім сақтала ма?','Жоқ. Тексеру толығымен браузерде жүреді, ешқандай серверге жіберілмейді. Соған қарамастан нақты құпиясөзді емес, ұқсас мысалды енгізуді ұсынамыз.'],['Инцидент тіркегеннен кейін не болады?','Өтінім автоматты нөмір алып, журналға түседі. Толық нұсқада жауапты маманға хабарлама жіберіледі.'],['Фишинг хатты қалай тануға болады?','Жіберуші доменін тексеріңіз, асығыстыққа сенбеңіз, күтпеген тіркемелерді ашпаңыз және ешқашан CVV, SMS-код немесе құпиясөзді хат арқылы жібермеңіз.'],['Платформа қазір қандай кезеңде?','Қазір MVP (алғашқы жұмыс нұсқасы). Дашбордтағы сандар — мысал деректер. Келесі кезеңде нақты деректер базасы мен Telegram-бот қосылады.']],
+  ft_desc:'Киберқауіпсіздік пен қаржылық сауаттылықты біріктіретін бірыңғай веб-портал.', ft_platform:'Платформа', ft_tools:'Құралдар', ft_help:'Көмек', ft_made:'Жасалған: Turan · MVP v3.1',
+  t_fill:'Аты-жөні мен сипаттаманы толтырыңыз', t_ok:'Өтінім қабылданды: ', t_pw:'Алдымен құпиясөз мысалын енгізіңіз', t_inc:'Айлық кірісті енгізіңіз',
+  feed:[['bad','Бұғатталды','Фишингтік хат · bank-kz-verify.com'],['warn','Ескерту','5 сәтсіз кіру әрекеті · 185.22.x.x'],['ok','Таза','Тіркеме тексерілді · invoice.pdf'],['bad','Бұғатталды','Троян · update_setup.exe'],['info','Ақпарат','Жаңа құрылғыдан кіру · Алматы'],['warn','Ескерту','DDoS белгілері · 12k сұраныс/сек'],['ok','Таза','VPN қосылымы расталды']],
+  loc:'ru-RU'
+},
+ru: {
+  n_goal:'Цель', n_threats:'Угрозы', n_features:'Возможности', n_quiz:'Фишинг-тест', n_dash:'Аналитика', n_report:'Инцидент', n_tools:'Инструменты', n_pricing:'Тарифы', cta_report:'Сообщить об инциденте',
+  h_tag:'● MVP · Система информационной безопасности', h_title:'Защитите бизнес от кибератак <span>на одной платформе</span>',
+  h_lead:'CyberShield — регистрация инцидентов, оценка уровня угроз, аналитика в реальном времени и обучение сотрудников в одном месте. Для малого и среднего бизнеса.',
+  h_btn1:'Сообщить об инциденте', h_btn2:'Пройти фишинг-тест →', st1:'Уровень защиты, %', st2:'Среднее время ответа, мин', st3:'Заблокировано атак',
+  mon_live:'Мониторинг в реальном времени', mon_you:'Ваша сеть', demo_note:'Демо-данные: показаны для примера.',
+  g_tag:'Цель проекта', g_title:'Доступная киберзащита для каждой компании',
+  g_lead:'Наша цель — повысить уровень кибербезопасности малого и среднего бизнеса в Казахстане. Мы объединяем быструю регистрацию инцидентов, оценку рисков и обучение сотрудников распознаванию фишинга на одной бесплатной платформе.',
+  g_tasks_t:'Задачи',
+  tasks:['Создать единую систему регистрации и контроля инцидентов','Внедрить автоматическую оценку уровня риска','Научить сотрудников распознавать фишинг и социальную инженерию','Дать бесплатные инструменты для цифровой и финансовой грамотности'],
+  g_res_t:'Ожидаемый результат',
+  results:[['Быстрая реакция','Сообщение об инциденте сразу доходит до ответственного специалиста, время реакции сокращается.'],['Осознанные сотрудники','Сотрудники, прошедшие тренажёр, реже попадаются на фишинговые письма.'],['Полная картина','Руководство видит состояние безопасности компании на одном экране.']],
+  g_sdg_t:'Связь с Целями устойчивого развития ООН',
+  sdg:[['4','#c5192d','Качественное образование','Обучение кибергигиене и цифровой грамотности.'],['9','#fd6925','Индустриализация, инновации и инфраструктура','Защита цифровой инфраструктуры бизнеса.']],
+  t_tag:'Проблема', t_title:'4 главные атаки, угрожающие бизнесу', t_lead:'Большинство атак начинается не с техники, а с человека. Поэтому платформа объединяет защиту и обучение.',
+  threats:[['Фишинговые атаки','Поддельные письма от имени банка, почты или руководителя для кражи паролей и данных карт.'],['Вредоносное ПО','Вирусы и трояны-шифровальщики блокируют файлы и требуют выкуп.'],['DDoS-атаки','Ложный трафик перегружает сервер и останавливает сайт и онлайн-сервисы.'],['Внутренние угрозы','Утечка данных из-за невнимательности или умышленных действий сотрудника.']],
+  aud_title:'Для кого',
+  aud:[['Специалисты ИБ и IT-администраторы','Контроль инфраструктуры и быстрая регистрация инцидентов.'],['Владельцы малого и среднего бизнеса','Контроль безопасности компании без дорогого SOC.'],['Службы поддержки','Обработка обращений сотрудников в одной системе.']],
+  how_tag:'Как это работает', how_title:'От инцидента до решения — 4 шага',
+  steps:[['Регистрация','Сотрудник сообщает о подозрительном событии через форму за 1 минуту.'],['Оценка','Система определяет уровень риска по типу и важности инцидента.'],['Действие','Ответственный специалист получает уведомление, статус — «В работе».'],['Анализ','Все данные попадают в дашборд, формируется еженедельный отчёт.']],
+  f_tag:'Решение', f_title:'Модули CyberShield', f_lead:'Каждый модуль работает отдельно, но данные собираются в одном дашборде.',
+  feats:[['Журнал инцидентов','Каждая заявка получает номер, время и статус автоматически.'],['Скоринг рисков','Оценка по уровням: низкий, средний, высокий и критический.'],['Аналитика в реальном времени','Динамика атак и доля инцидентов на интерактивных графиках.'],['Тренажёр кибергигиены','Тест на распознавание фишинга с пояснениями.'],['Аудит паролей','Оценка надёжности и времени, нужного на взлом.'],['Экстренная помощь','Инструкция при атаке и контакт KZ-CERT.']],
+  q_tag:'Интерактивный симулятор', q_title:'Узнаете фишинговое письмо?', q_lead:'Посмотрите 6 писем, похожих на настоящие. Безопасно или фишинг? После ответа появится объяснение.',
+  q_score:'Баллы', q_safe:'Безопасно', q_phish:'Фишинг', q_num:'Вопрос {i} / {n}', q_next:'Далее →', q_result:'Показать результат', q_restart:'Начать заново',
+  q_right:'Верно!', q_wrong:'Неверно.', q_is:'Это —', q_isP:'фишинг', q_isS:'безопасное письмо', q_from:'От', q_subj:'Тема',
+  q_end:['Отлично! Вы уверенно распознаёте фишинг.','Хорошо, но повторите некоторые признаки.','Будьте осторожны — курс по кибергигиене вам пригодится.'],
+  quiz:[
+    ['Ваш счёт заблокирован!','Уважаемый клиент! Из-за подозрительной активности ваша карта заблокирована на 24 часа. Для подтверждения перейдите по ссылке <a>kaspi-verify.top/login</a> и введите номер карты и CVV.','Домен неофициальный (.top), письмо торопит и просит CVV. Банк никогда не спрашивает CVV.'],
+    ['Вход с нового устройства','В ваш аккаунт вошли с устройства Windows. Если это были вы, ничего делать не нужно. Если нет — проверьте настройки аккаунта.','Официальный домен, не требует переходить по ссылке и не просит данные. Это обычное уведомление.'],
+    ['Срочно! Нужна оплата','Привет, я на совещании, не могу говорить. Сегодня нужно перевести партнёру 2 400 000 ₸, реквизиты во вложении. Никому не говори, потом объясню.','CEO-мошенничество: личный Gmail, секретность и спешка, требование перевести деньги. Проверьте через другой канал.'],
+    ['График отпусков на декабрь','Коллеги, новогодний график отпусков опубликован на внутреннем портале. Вопросы — в отдел кадров.','Внутренний домен компании, нет вложений и подозрительных ссылок, ничего не требуют.'],
+    ['Посылка не доставлена','Из-за неполного адреса посылка находится на складе. Для повторной доставки оплатите 450 ₸: <a>kazpost-track.info/pay</a>','Неофициальный домен и неожиданный мелкий платёж — классический способ украсть данные карты.'],
+    ['Срок действия пароля истекает','Чтобы сохранить пароль, откройте вложенный файл <b>Password_Update.html</b> и введите текущий пароль.','Запрос пароля через HTML-вложение — фишинг. Отправитель может быть подделан; IT никогда не спрашивает пароль.']
+  ],
+  quizFrom:['Kaspi Bank','Google','Директор Ахметов','Отдел кадров','Kazpost','IT-поддержка'],
+  d_tag:'Результаты', d_title:'Фишинг — 42% всех инцидентов', d_lead:'Статистика системы за последние 30 дней. Пик атак пришёлся на июнь, но уровень блокировки остался выше 98%.',
+  d_types:'Типы инцидентов', d_30:'· 30 дней', d_center:'инцидентов', d_month:'Атаки по месяцам', d_note:'Цифры в дашборде — демо-данные для MVP.',
+  types4:['Фишинг','Вредоносное ПО','DDoS','Внутр. угроза'], months:['Янв','Фев','Мар','Апр','Май','Июн'],
+  kpis:[['Уровень защиты','+1.2%'],['Зарегистрировано инцидентов','за 30 дней'],['Решено заявок','92%'],['Среднее время ответа','−0.8 мин']], min:'мин',
+  r_tag:'Обратная связь', r_title:'Сообщить об инциденте', r_lead:'Заметили подозрительное письмо, вирус или чужой вход? Заполните форму — заявка сразу попадёт в журнал.',
+  l_name:'Имя и фамилия', ph_name:'Например: Айгерим С.', l_dep:'Отдел', deps:['Бухгалтерия','IT-отдел','Продажи','Руководство','Другое'],
+  l_type:'Тип инцидента', itypes:['Фишинговое письмо','Вредоносный файл / вирус','Чужой вход в аккаунт','Утечка данных','Сайт / сервер не работает'],
+  l_sev:'Уровень важности', sev0:'Низкий', sev1:'Средний', sev2:'Высокий', sev3:'Критический',
+  l_desc:'Описание', ph_desc:'Что произошло? Когда? Какой файл или ссылка?', r_send:'Отправить заявку', r_mvp:'Режим MVP: заявки сохраняются в этом браузере.',
+  r_recent:'Последние инциденты', th:['Время','Сотрудник','Тип','Уровень','Статус'], status:['Новая','В работе','Решено'], yesterday:'Вчера',
+  tl_tag:'Бесплатные инструменты', tl_title:'Калькуляторы безопасности и финансов',
+  pw_title:'Проверка надёжности пароля', pw_note:'Не вводите настоящий пароль — напишите похожий пример. Проверка идёт только в браузере и никуда не отправляется.',
+  pw_label:'Пример пароля', ph_pw:'Например: Turan2026!#',
+  pwc:['8+ символов','12+ символов (рекомендуется)','Заглавная буква','Строчная буква','Цифра','Спецсимвол (!@#…)','Не из списка популярных паролей'],
+  pwl:['Очень слабый','Слабый','Средний','Надёжный','Очень надёжный'], crack:'Время взлома ≈ ',
+  tu:['мгновенно','сек','мин','ч','дн','лет','тысячи лет'],
+  tfa_l:'Двухфакторная аутентификация (2FA)', tfa_on:'Включена', tfa_off:'Выключена', clicks_l:'Переходы по подозрительным ссылкам (в месяц)', sec_btn:'Рассчитать индекс защиты',
+  sec_idx:'Индекс защиты', sec_lv:'Уровень', secL:['Высокий','Средний','Низкий'],
+  secTip:['Отлично! Сохраняйте эти привычки.','Удлините пароль и будьте осторожны со ссылками.','Включите 2FA — это сразу усилит защиту.','Смените пароль, включите 2FA и пройдите фишинг-тест.'],
+  fin_title:'Калькулятор финансового баланса', fin_lead:'Введите месячный доход, расходы и цель накоплений.',
+  inc_l:'Доход в месяц, ₸', exp_l:'Расходы в месяц, ₸', goal_l:'Цель накоплений, % от дохода', fin_btn:'Рассчитать баланс',
+  fr:['Остаток в месяц','Цель накоплений','Уровень накоплений','Накопления за год'],
+  fTip:['Расходы превышают доход. Сократите необязательные траты.','Вы достигаете цели. Излишек направьте в резервный фонд.','Чтобы достичь цели, нужно экономить ещё {x} в месяц.'],
+  qr_title:'Генератор QR-кодов', qr_lead:'Создайте QR-код для сайта, Google Forms или любой ссылки. Удобно для плаката, визитки или презентации.',
+  qr_in_l:'Ссылка или текст', qr_dl:'Скачать PNG', qr_reset:'Вставить ссылку сайта', qr_hint:'Если не скачалось: нажмите на QR правой кнопкой и выберите «Сохранить».', qr_fail:'Библиотека QR не загрузилась',
+  p_tag:'Тарифы', p_title:'План под размер компании', p_lead:'Ориентировочные цены на этапе MVP.', p_pop:'Популярный', p_go:'Начать', p_contact:'Связаться',
+  plans:[['Старт','Бесплатно','Для частных лиц и небольших команд',['До 5 пользователей','Журнал инцидентов','Фишинг-тест','Аудит паролей']],['Бизнес','15 000 ₸','в месяц, до 50 пользователей',['Всё из тарифа Старт','Скоринг рисков','Полный дашборд аналитики','Еженедельный PDF-отчёт','Уведомления в Telegram']],['Enterprise','По договору','для крупных организаций и учреждений',['Без ограничений пользователей','Собственный сервер (on-premise)','Интеграция с SIEM','Поддержка 24/7','Обучение сотрудников']]],
+  s_tag:'Экстренная помощь', s_title:'Вас атаковали? Первые 5 шагов',
+  sos:['Отключите устройство от интернета (Wi-Fi, кабель).','Ничего не выключайте и не удаляйте — сохраните доказательства.','С другого устройства смените пароли и включите 2FA.','Позвоните в банк и временно заблокируйте карты.','Зарегистрируйте инцидент и сообщите специалистам.'],
+  cert_d:'Служба реагирования на компьютерные инциденты Казахстана', police_t:'Полиция', police_d:'Заявление о мошенничестве и краже денег', s_btn:'Сообщить на платформе',
+  fq_title:'Частые вопросы',
+  faq:[['Что такое CyberShield?','Портал кибербезопасности для малого и среднего бизнеса: регистрация инцидентов, оценка рисков, аналитика и обучение сотрудников в одном месте.'],['Какая цель у проекта?','Повысить уровень кибербезопасности малого и среднего бизнеса в Казахстане и цифровую грамотность сотрудников.'],['Сохраняются ли мои данные при проверке пароля?','Нет. Проверка полностью идёт в браузере и никуда не отправляется. Всё равно советуем вводить не настоящий пароль, а похожий пример.'],['Что происходит после регистрации инцидента?','Заявка получает номер и попадает в журнал. В полной версии ответственный специалист получит уведомление.'],['Как распознать фишинговое письмо?','Проверьте домен отправителя, не поддавайтесь спешке, не открывайте неожиданные вложения и никогда не отправляйте CVV, SMS-код или пароль по почте.'],['На каком этапе платформа?','Сейчас это MVP (первая рабочая версия). Цифры в дашборде — демо-данные. На следующем этапе появятся база данных и Telegram-бот.']],
+  ft_desc:'Единый веб-портал, объединяющий кибербезопасность и финансовую грамотность.', ft_platform:'Платформа', ft_tools:'Инструменты', ft_help:'Помощь', ft_made:'Создано: Turan · MVP v3.1',
+  t_fill:'Заполните имя и описание', t_ok:'Заявка принята: ', t_pw:'Сначала введите пример пароля', t_inc:'Введите месячный доход',
+  feed:[['bad','Заблокировано','Фишинговое письмо · bank-kz-verify.com'],['warn','Внимание','5 неудачных попыток входа · 185.22.x.x'],['ok','Чисто','Вложение проверено · invoice.pdf'],['bad','Заблокировано','Троян · update_setup.exe'],['info','Инфо','Вход с нового устройства · Алматы'],['warn','Внимание','Признаки DDoS · 12k запросов/сек'],['ok','Чисто','VPN-подключение подтверждено']],
+  loc:'ru-RU'
+},
+en: {
+  n_goal:'Goal', n_threats:'Threats', n_features:'Features', n_quiz:'Phishing test', n_dash:'Analytics', n_report:'Incident', n_tools:'Tools', n_pricing:'Pricing', cta_report:'Report incident',
+  h_tag:'● MVP · Information security system', h_title:'Protect your business from cyberattacks <span>on one platform</span>',
+  h_lead:'CyberShield brings incident reporting, threat assessment, real-time analytics and staff training into one place. Built for small and medium businesses.',
+  h_btn1:'Report an incident', h_btn2:'Take the phishing test →', st1:'Protection level, %', st2:'Avg. response, min', st3:'Attacks blocked',
+  mon_live:'Live monitoring', mon_you:'Your network', demo_note:'Demo data shown as an example.',
+  g_tag:'Project goal', g_title:'Affordable cyber defence for every company',
+  g_lead:'Our goal is to raise the level of cybersecurity of small and medium businesses in Kazakhstan. We combine fast incident reporting, risk assessment and training staff to recognise phishing on one free platform.',
+  g_tasks_t:'Objectives',
+  tasks:['Build a single system for reporting and tracking incidents','Introduce automatic risk-level assessment','Train staff to recognise phishing and social engineering','Provide free tools for digital and financial literacy'],
+  g_res_t:'Expected results',
+  results:[['Faster response','Incident reports reach the right specialist immediately, so response time goes down.'],['Aware employees','Staff who complete the trainer fall for phishing emails less often.'],['Full picture','Management sees the company’s security status on one screen.']],
+  g_sdg_t:'Link to the UN Sustainable Development Goals',
+  sdg:[['4','#c5192d','Quality Education','Training in cyber hygiene and digital literacy.'],['9','#fd6925','Industry, Innovation and Infrastructure','Protecting the digital infrastructure of businesses.']],
+  t_tag:'Problem', t_title:'4 main attacks that threaten businesses', t_lead:'Most attacks start with people, not technology. That is why the platform combines protection with training.',
+  threats:[['Phishing attacks','Fake emails posing as a bank, post office or manager to steal passwords and card details.'],['Malware','Viruses and ransomware trojans lock files and demand payment.'],['DDoS attacks','Fake traffic overloads the server and takes the website and online services down.'],['Insider threats','Data leaks caused by an employee’s carelessness or deliberate actions.']],
+  aud_title:'Who it is for',
+  aud:[['Security specialists and IT admins','Monitor infrastructure and log incidents quickly.'],['Small and medium business owners','Keep an eye on company security without an expensive SOC.'],['Support teams','Handle employee reports in one system.']],
+  how_tag:'How it works', how_title:'From incident to resolution in 4 steps',
+  steps:[['Report','An employee reports a suspicious event through a form in 1 minute.'],['Assess','The system assigns a risk level based on type and severity.'],['Act','The responsible specialist is notified; the status becomes “In progress”.'],['Analyse','All data flows into the dashboard and a weekly report is generated.']],
+  f_tag:'Solution', f_title:'CyberShield modules', f_lead:'Each module works on its own, but all data comes together in one dashboard.',
+  feats:[['Incident log','Every report gets a number, time and status automatically.'],['Risk scoring','Assessment on four levels: low, medium, high and critical.'],['Real-time analytics','Attack trends and incident shares on interactive charts.'],['Cyber hygiene trainer','A phishing recognition test with explanations.'],['Password audit','Estimates strength and time needed to crack.'],['Emergency help','What to do during an attack, plus KZ-CERT contact.']],
+  q_tag:'Interactive simulator', q_title:'Can you spot a phishing email?', q_lead:'Look at 6 realistic emails. Safe or phishing? An explanation appears after each answer.',
+  q_score:'Score', q_safe:'Safe', q_phish:'Phishing', q_num:'Question {i} / {n}', q_next:'Next →', q_result:'See result', q_restart:'Start again',
+  q_right:'Correct!', q_wrong:'Wrong.', q_is:'This is', q_isP:'phishing', q_isS:'a safe email', q_from:'From', q_subj:'Subject',
+  q_end:['Excellent! You spot phishing with confidence.','Good, but review some of the signs.','Be careful — a cyber hygiene course would help you.'],
+  quiz:[
+    ['Your account has been blocked!','Dear customer! Due to suspicious activity your card has been blocked for 24 hours. To confirm, go to <a>kaspi-verify.top/login</a> and enter your card number and CVV.','Unofficial domain (.top), creates urgency and asks for the CVV. A bank never asks for your CVV.'],
+    ['Sign-in from a new device','Someone signed in to your account from a Windows device. If it was you, there is nothing to do. If not, check your account settings.','Official domain, no link you must click, no data requested. This is a normal notification.'],
+    ['Urgent! Payment needed','Hi, I’m in a meeting and can’t talk. We need to transfer ₸2,400,000 to a partner today, details attached. Don’t tell anyone, I’ll explain later.','CEO fraud: a personal Gmail, secrecy and pressure, a request to move money. Verify through another channel.'],
+    ['December holiday schedule','Colleagues, the New Year holiday schedule is posted on the internal portal. Questions go to HR.','Company’s internal domain, no attachments or suspicious links, nothing is requested.'],
+    ['Your parcel was not delivered','Your parcel is at the warehouse because the address was incomplete. Pay ₸450 for redelivery: <a>kazpost-track.info/pay</a>','Unofficial domain and an unexpected small payment — a classic way to steal card details.'],
+    ['Your password is about to expire','To keep your password, open the attached <b>Password_Update.html</b> file and enter your current password.','Asking for a password via an HTML attachment is phishing. The sender may be spoofed; IT never asks for passwords.']
+  ],
+  quizFrom:['Kaspi Bank','Google','Director Akhmetov','HR department','Kazpost','IT support'],
+  d_tag:'Results', d_title:'Phishing is 42% of all incidents', d_lead:'System statistics for the last 30 days. Attacks peaked in June, but the block rate stayed above 98%.',
+  d_types:'Incident types', d_30:'· 30 days', d_center:'incidents', d_month:'Attacks per month', d_note:'Dashboard figures are demo data for the MVP.',
+  types4:['Phishing','Malware','DDoS','Insider'], months:['Jan','Feb','Mar','Apr','May','Jun'],
+  kpis:[['Protection level','+1.2%'],['Incidents reported','in 30 days'],['Reports resolved','92%'],['Avg. response time','−0.8 min']], min:'min',
+  r_tag:'Feedback', r_title:'Report an incident', r_lead:'Noticed a suspicious email, a virus or an unknown sign-in? Fill in the form and the report goes straight into the log.',
+  l_name:'Full name', ph_name:'e.g. Aigerim S.', l_dep:'Department', deps:['Accounting','IT department','Sales','Management','Other'],
+  l_type:'Incident type', itypes:['Phishing email','Malicious file / virus','Unauthorised account access','Data leak','Website / server down'],
+  l_sev:'Severity', sev0:'Low', sev1:'Medium', sev2:'High', sev3:'Critical',
+  l_desc:'Description', ph_desc:'What happened? When? Which file or link?', r_send:'Submit report', r_mvp:'MVP mode: reports are saved in this browser.',
+  r_recent:'Recent incidents', th:['Time','Employee','Type','Severity','Status'], status:['New','In progress','Resolved'], yesterday:'Yesterday',
+  tl_tag:'Free tools', tl_title:'Security and finance calculators',
+  pw_title:'Password strength check', pw_note:'Don’t enter your real password — type a similar example. The check runs only in your browser and nothing is sent.',
+  pw_label:'Example password', ph_pw:'e.g. Turan2026!#',
+  pwc:['8+ characters','12+ characters (recommended)','Uppercase letter','Lowercase letter','Number','Special character (!@#…)','Not a common password'],
+  pwl:['Very weak','Weak','Fair','Strong','Very strong'], crack:'Time to crack ≈ ',
+  tu:['instantly','sec','min','h','days','years','thousands of years'],
+  tfa_l:'Two-factor authentication (2FA)', tfa_on:'On', tfa_off:'Off', clicks_l:'Suspicious link clicks (per month)', sec_btn:'Calculate protection index',
+  sec_idx:'Protection index', sec_lv:'Level', secL:['High','Medium','Low'],
+  secTip:['Great! Keep these habits.','Make your password longer and be careful with links.','Turn on 2FA — it strengthens protection right away.','Change your password, turn on 2FA and take the phishing test.'],
+  fin_title:'Financial balance calculator', fin_lead:'Enter your monthly income, expenses and savings goal.',
+  inc_l:'Monthly income, ₸', exp_l:'Monthly expenses, ₸', goal_l:'Savings goal, % of income', fin_btn:'Calculate balance',
+  fr:['Monthly surplus','Savings goal','Savings rate','Savings per year'],
+  fTip:['Expenses exceed income. Cut non-essential spending.','You are meeting your goal. Put the extra into an emergency fund.','To reach your goal, save another {x} per month.'],
+  qr_title:'QR code generator', qr_lead:'Create a QR code for a website, Google Forms or any link. Handy for posters, business cards or presentations.',
+  qr_in_l:'Link or text', qr_dl:'Download PNG', qr_reset:'Use site link', qr_hint:'If it didn’t download: right-click the QR code and choose “Save image”.', qr_fail:'QR library failed to load',
+  p_tag:'Pricing', p_title:'A plan for every company size', p_lead:'Indicative prices at the MVP stage.', p_pop:'Popular', p_go:'Get started', p_contact:'Contact us',
+  plans:[['Start','Free','For individuals and small teams',['Up to 5 users','Incident log','Phishing test','Password audit']],['Business','₸15,000','per month, up to 50 users',['Everything in Start','Risk scoring','Full analytics dashboard','Weekly PDF report','Telegram notifications']],['Enterprise','Custom','for large organisations and institutions',['Unlimited users','Own server (on-premise)','SIEM integration','24/7 support','Staff training']]],
+  s_tag:'Emergency help', s_title:'Under attack? First 5 steps',
+  sos:['Disconnect the device from the internet (Wi-Fi, cable).','Don’t switch off or delete anything — keep the evidence.','From another device, change your passwords and turn on 2FA.','Call your bank and temporarily block your cards.','Report the incident and inform the specialists.'],
+  cert_d:'Kazakhstan’s computer incident response service', police_t:'Police', police_d:'Report fraud and theft of money', s_btn:'Report on the platform',
+  fq_title:'Frequently asked questions',
+  faq:[['What is CyberShield?','A cybersecurity portal for small and medium businesses: incident reporting, risk assessment, analytics and staff training in one place.'],['What is the goal of the project?','To raise the cybersecurity level of small and medium businesses in Kazakhstan and the digital literacy of their staff.'],['Is my data stored when I check a password?','No. The check runs entirely in your browser and nothing is sent anywhere. Still, we recommend typing a similar example, not your real password.'],['What happens after I report an incident?','The report gets a number and goes into the log. In the full version the responsible specialist is notified.'],['How can I recognise a phishing email?','Check the sender’s domain, don’t give in to urgency, don’t open unexpected attachments, and never send a CVV, SMS code or password by email.'],['What stage is the platform at?','It is an MVP (first working version). Dashboard figures are demo data. The next stage adds a real database and a Telegram bot.']],
+  ft_desc:'A single web portal combining cybersecurity and financial literacy.', ft_platform:'Platform', ft_tools:'Tools', ft_help:'Help', ft_made:'Made at Turan · MVP v3.1',
+  t_fill:'Please fill in your name and description', t_ok:'Report received: ', t_pw:'Enter an example password first', t_inc:'Enter your monthly income',
+  feed:[['bad','Blocked','Phishing email · bank-kz-verify.com'],['warn','Warning','5 failed sign-in attempts · 185.22.x.x'],['ok','Clean','Attachment scanned · invoice.pdf'],['bad','Blocked','Trojan · update_setup.exe'],['info','Info','Sign-in from new device · Almaty'],['warn','Warning','DDoS signs · 12k requests/sec'],['ok','Clean','VPN connection verified']],
+  loc:'en-US'
+}
+};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang = 'kk';
+try { const s = localStorage.getItem('cs_lang'); if (T[s]) lang = s; } catch(e) {}
+let L = T[lang];
+
+const I = {
+  mail:'<path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/>',
+  bug:'<rect x="7" y="7" width="10" height="13" rx="5"/><path d="M12 7V4M7 12H3M21 12h-4M7 17l-3 2M17 17l3 2M8 7 6 4M16 7l2-3"/>',
+  net:'<circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5M12 12l-6 5M12 12l6 5"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+  shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/>',
+  biz:'<path d="M3 21V7l9-4 9 4v14"/><path d="M9 21v-6h6v6"/>',
+  head:'<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1"/><rect x="17" y="14" width="4" height="6" rx="1"/>',
+  list:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',
+  gauge:'<path d="M12 14 16 9"/><path d="M3.5 18a10 10 0 1 1 17 0"/>',
+  chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
+  bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',
+  lock:'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>'
+};
+const ic = (k,c) => `<div class="ico" style="background:${c}1f;color:${c}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg></div>`;
+const cards = (icons, arr) => arr.map(([t,d],i) => `<div class="card reveal vis">${ic(...icons[i])}<h3>${t}</h3><p>${d}</p></div>`).join('');
+const fmt = (n, o) => Number(n).toLocaleString(L.loc, o);
+const kzt = n => lang==='en' ? '₸' + fmt(Math.round(n)) : fmt(Math.round(n)) + ' ₸';
+const tm = () => new Date().toLocaleTimeString(L.loc,{hour:'2-digit',minute:'2-digit',hour12:false});
+
+/* ---------- static text ---------- */
+const applyStatic = () => {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach(e => { const v = L[e.dataset.t]; if (v != null) e.textContent = v; });
+  document.querySelectorAll('[data-th]').forEach(e => e.innerHTML = L[e.dataset.th]);
+  document.querySelectorAll('[data-tp]').forEach(e => e.placeholder = L[e.dataset.tp]);
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+  const fillSel = (id, arr) => { const s = $(id), k = s.selectedIndex; s.innerHTML = arr.map(x => `<option>${x}</option>`).join(''); s.selectedIndex = Math.max(0,k); };
+  fillSel('#iDep', L.deps); fillSel('#iType', L.itypes);
+};
+
+/* ---------- sections ---------- */
+const renderSections = () => {
+  $('#tasks').innerHTML = L.tasks.map(t => `<li>${t}</li>`).join('');
+  $('#results').innerHTML = L.results.map(([t,d]) => `<div class="card res"><b>${t}</b><p>${d}</p></div>`).join('');
+  $('#sdg').innerHTML = L.sdg.map(([n,c,t,d]) => `<div class="card sdg"><i style="background:${c}">${n}</i><div><h3 style="margin:0 0 4px">${t}</h3><p>${d}</p></div></div>`).join('');
+  $('#threatGrid').innerHTML = cards([['mail','#f43f5e'],['bug','#f59e0b'],['net','#8b5cf6'],['user','#22d3ee']], L.threats);
+  $('#audGrid').innerHTML = cards([['shield','#22d3ee'],['biz','#3b82f6'],['head','#10b981']], L.aud);
+  $('#steps').innerHTML = L.steps.map(([t,d]) => `<div class="card"><h3>${t}</h3><p>${d}</p></div>`).join('');
+  $('#featGrid').innerHTML = cards([['list','#22d3ee'],['gauge','#f59e0b'],['chart','#8b5cf6'],['cap','#10b981'],['lock','#3b82f6'],['bell','#f43f5e']], L.feats);
+  $('#priceGrid').innerHTML = L.plans.map(([n,a,s,f],i) => `<div class="card price ${i===1?'hot':''}">${i===1?`<span class="tag" style="align-self:flex-start">${L.p_pop}</span>`:''}<h3>${n}</h3><div class="amt">${a}</div><span class="mut small">${s}</span><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${i===1?'p':'s'}" href="#report">${i===2?L.p_contact:L.p_go}</a></div>`).join('');
+  $('#sosSteps').innerHTML = L.sos.map(s => `<li>${s}</li>`).join('');
+  $('#faqList').innerHTML = L.faq.map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+  $('#incHead').innerHTML = L.th.map(h => `<th>${h}</th>`).join('');
+};
+
+/* ---------- reveal + counters ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const el = e.target; el.classList.add('vis');
+  if (el.dataset.count) {
+    const to = +el.dataset.count, dec = +(el.dataset.dec||0), t0 = performance.now();
+    const step = t => { const k = Math.min(1,(t-t0)/1200); el.textContent = fmt(to*(1-(1-k)**3),{minimumFractionDigits:dec,maximumFractionDigits:dec}); if (k<1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+  io.unobserve(el);
+}),{threshold:.15});
+
+/* ---------- live feed ---------- */
+const feed = $('#feed'), blips = $('#blips');
+let fi = 0;
+const pushEv = () => {
+  const [c,l,t] = L.feed[fi++ % L.feed.length];
+  feed.insertAdjacentHTML('afterbegin', `<li><span class="pill ${c}">${l}</span><span>${t}</span><span class="mut mono">${tm()}</span></li>`);
+  while (feed.children.length > 4) feed.lastElementChild.remove();
+  const a = Math.PI*(0.1+Math.random()*0.8), r = 40+Math.random()*110;
+  const col = {bad:'#f43f5e',warn:'#f59e0b',ok:'#10b981',info:'#3b82f6'}[c];
+  blips.insertAdjacentHTML('beforeend', `<circle cx="${200-Math.cos(a)*r}" cy="${200-Math.sin(a)*r}" r="5" fill="${col}"><animate attributeName="opacity" from="1" to="0" dur="6s" fill="freeze"/></circle>`);
+  while (blips.children.length > 6) blips.firstElementChild.remove();
+};
+const resetFeed = () => { feed.innerHTML = ''; for (let i=0;i<4;i++) pushEv(); };
+
+/* ---------- quiz ---------- */
+const QM = [ // sender address + is phishing
+  ['security@kaspi-bank-kz.top',true],['no-reply@accounts.google.com',false],['director.ahmetov@gmail.com',true],['hr@company.kz',false],['delivery@kazpost-track.info',true],['it-support@company.kz',true]
+];
+let qi = 0, score = 0, answered = null, done = false;
+const renderQ = () => {
+  const n = QM.length;
+  if (done) {
+    const pct = score/n, msg = L.q_end[pct===1?0:pct>=0.67?1:2];
+    $('#mail').innerHTML = `<div class="mail-b" style="text-align:center;padding:40px 24px"><div style="font:700 56px Unbounded,sans-serif;color:#0891b2">${score}/${n}</div><p style="font-size:17px;margin:10px 0 0">${msg}</p></div>`;
+    $('#qNum').textContent = L.q_num.replace('{i}',n).replace('{n}',n);
+    $('#qBar').style.width = '100%';
+    $('#qVerdict').className = 'verdict';
+    $('#qSafe').hidden = $('#qPhish').hidden = true; $('#qNext').hidden = false; $('#qNext').textContent = L.q_restart;
+    return;
+  }
+  const [addr, phish] = QM[qi], [sub, body, why] = L.quiz[qi];
+  $('#mail').innerHTML = `<div class="mail-h"><div><b>${L.q_from}:</b> ${L.quizFrom[qi]} &lt;${addr}&gt;</div><div><b>${L.q_subj}:</b> ${sub}</div></div><div class="mail-b">${body}</div>`;
+  $('#qNum').textContent = L.q_num.replace('{i}',qi+1).replace('{n}',n);
+  $('#qBar').style.width = (qi/n*100)+'%';
+  $('#qScore').textContent = score;
+  const v = $('#qVerdict');
+  if (answered === null) {
+    v.className = 'verdict';
+    $('#qSafe').hidden = $('#qPhish').hidden = false; $('#qNext').hidden = true;
+  } else {
+    const ok = answered === phish;
+    v.className = 'verdict show ' + (ok?'y':'n');
+    v.innerHTML = `<b>${ok?L.q_right:L.q_wrong}</b> ${L.q_is} ${phish?L.q_isP:L.q_isS}. ${why}`;
+    $('#qSafe').hidden = $('#qPhish').hidden = true; $('#qNext').hidden = false;
+    $('#qNext').textContent = qi === n-1 ? L.q_result : L.q_next;
+  }
+};
+const answer = p => { if (answered !== null) return; answered = p; if (p === QM[qi][1]) score++; renderQ(); };
+$('#qSafe').onclick = () => answer(false);
+$('#qPhish').onclick = () => answer(true);
+$('#qNext').onclick = () => {
+  if (done) { qi = 0; score = 0; answered = null; done = false; }
+  else if (qi < QM.length-1) { qi++; answered = null; }
+  else done = true;
+  renderQ();
+};
+
+/* ---------- dashboard ---------- */
+const typeC = ['#22d3ee','#10b981','#8b5cf6','#f59e0b'], typeV = [42,27,18,13];
+let accP = 0;
+$('#donut').style.background = 'conic-gradient(' + typeV.map((v,i) => `${typeC[i]} ${accP}% ${accP+=v}%`).join(',') + ')';
+const monthV = [120,190,300,250,220,340], mx = Math.max(...monthV);
+let barsShown = false;
+const renderDash = () => {
+  $('#leg').innerHTML = L.types4.map((n,i) => `<li><i style="background:${typeC[i]}"></i>${n}<b>${typeV[i]}%</b></li>`).join('');
+  $('#bars').innerHTML = monthV.map((v,i) => `<div class="bar"><b>${v}</b><i style="height:${barsShown?v/mx*80:0}%" data-h="${v/mx*80}%"></i>${L.months[i]}</div>`).join('');
+  renderKpi();
+};
+new IntersectionObserver((es,o) => es.forEach(e => { if (e.isIntersecting) { barsShown = true; e.target.querySelectorAll('i').forEach(i => i.style.height = i.dataset.h); o.disconnect(); } }),{threshold:.3}).observe($('#bars'));
+
+/* ---------- incidents ---------- */
+const seed = [ {t:'09:45',n:'Айгерім С.',ty:2,s:3,st:1}, {t:'08:28',n:'Марат Т.',ty:1,s:0,st:2}, {t:'y',n:'Дана К.',ty:0,s:1,st:2} ];
+let mine = [];
+try { mine = JSON.parse(localStorage.getItem('cs_incidents')||'[]'); } catch(e) {}
+// old saved entries (text in Kazakh) → indexes
+mine = mine.map(r => typeof r.s === 'number' ? r : {...r, ty: Math.max(0,T.kk.itypes.indexOf(r.ty)), s: Math.max(0,[T.kk.sev0,T.kk.sev1,T.kk.sev2,T.kk.sev3].indexOf(r.s)), st:0});
+const sevC = ['ok','info','warn','bad'];
+const renderKpi = () => {
+  const total = 24 + mine.length;
+  $('#donutTotal').textContent = total;
+  const vals = [fmt(98.4,{minimumFractionDigits:1})+'%', total, 22, fmt(4.2,{minimumFractionDigits:1})+' '+L.min];
+  $('#kpis').innerHTML = L.kpis.map(([l,d],i) => `<div class="card kpi"><span>${l}</span><b>${vals[i]}</b><em style="color:${i===1?'var(--mut)':'var(--ok)'}">${d}</em></div>`).join('');
+};
+const renderInc = () => {
+  $('#incBody').innerHTML = [...mine, ...seed].slice(0,7).map(r => `<tr><td class="mono">${r.t==='y'?L.yesterday:esc(r.t)}</td><td>${esc(r.n)}</td><td>${L.itypes[r.ty]||''}</td><td><span class="pill ${sevC[r.s]}">${L['sev'+r.s]}</span></td><td class="mut">${L.status[r.st]}</td></tr>`).join('');
+  renderKpi();
+};
+$('#incForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const n = $('#iName').value.trim(), d = $('#iDesc').value.trim();
+  if (!n || !d) { toast(L.t_fill); (n?$('#iDesc'):$('#iName')).focus(); return; }
+  mine.unshift({t:tm(), n, ty:$('#iType').selectedIndex, s:+document.querySelector('[name=sev]:checked').value, st:0, d, dep:$('#iDep').selectedIndex});
+  try { localStorage.setItem('cs_incidents', JSON.stringify(mine.slice(0,50))); } catch(e) {}
+  renderInc();
+  e.target.reset(); applyStatic();
+  toast(L.t_ok + 'INC-2026-' + String(24+mine.length).padStart(4,'0'));
+});
+
+/* ---------- password ---------- */
+const common = ['123456','password','qwerty','111111','admin','12345678','qwerty123','iloveyou','000000','abc123'];
+const pwTests = [p=>p.length>=8, p=>p.length>=12, p=>/[A-ZА-ЯӘҒҚҢӨҰҮҺІ]/.test(p), p=>/[a-zа-яәғқңөұүһі]/.test(p), p=>/\d/.test(p), p=>/[^\wА-Яа-яӘәҒғҚқҢңӨөҰұҮүҺһІі]/.test(p), p=>p&&!common.some(c=>p.toLowerCase().includes(c))];
+const fmtTime = s => { const u = L.tu; return s<1?u[0]:s<60?Math.round(s)+' '+u[1]:s<3600?Math.round(s/60)+' '+u[2]:s<86400?Math.round(s/3600)+' '+u[3]:s<31536000?Math.round(s/86400)+' '+u[4]:s<31536000e3?Math.round(s/31536000)+' '+u[5]:u[6]; };
+const pwScore = p => {
+  let pool = 0;
+  if (/[a-z]/.test(p)) pool+=26; if (/[A-Z]/.test(p)) pool+=26; if (/\d/.test(p)) pool+=10; if (/[^\w]/.test(p)) pool+=33; if (/[А-Яа-яӘәҒғҚқҢңӨөҰұҮүҺһІі]/.test(p)) pool+=42;
+  let bits = p.length*Math.log2(pool||1);
+  if (common.some(c=>p.toLowerCase().includes(c))) bits = Math.min(bits,12);
+  if (/(.)\1{2,}/.test(p)) bits -= 8;
+  return Math.max(0,bits);
+};
+const pwUpd = () => {
+  const p = $('#pw').value, b = pwScore(p);
+  const lv = !p?['—',0,'var(--line)']:b<28?[L.pwl[0],15,'var(--bad)']:b<40?[L.pwl[1],35,'#fb7185']:b<60?[L.pwl[2],60,'var(--warn)']:b<80?[L.pwl[3],82,'var(--ok)']:[L.pwl[4],100,'var(--acc)'];
+  $('#pwLbl').textContent = lv[0]; $('#pwBar').style.width = lv[1]+'%'; $('#pwBar').style.background = lv[2];
+  $('#pwTime').textContent = p ? L.crack + fmtTime(2**b/1e10) : '';
+  $('#pwChecks').innerHTML = L.pwc.map((t,i) => `<li class="${pwTests[i](p)?'y':''}">${t}</li>`).join('');
+};
+$('#pw').addEventListener('input', pwUpd);
+let secShown = false, finShown = false;
+const calcSec = quiet => {
+  const p = $('#pw').value; if (!p) { if (!quiet) { toast(L.t_pw); $('#pw').focus(); } return; }
+  const tfa = +$('#tfa').value;
+  const s = Math.round(Math.min(50, pwScore(p)/80*50) + (tfa ? 30 : 0) + Math.max(0, 20 - (+$('#clicks').value||0)*5));
+  const [lvl,c,tip] = s>=80?[L.secL[0],'var(--ok)',L.secTip[0]]:s>=50?[L.secL[1],'var(--warn)',tfa?L.secTip[1]:L.secTip[2]]:[L.secL[2],'var(--bad)',L.secTip[3]];
+  const o = $('#secOut'); o.classList.add('show'); secShown = true;
+  o.innerHTML = `<div class="row" style="justify-content:space-between"><span>${L.sec_idx}</span><b style="font:700 28px Unbounded,sans-serif;color:${c}">${s}/100</b></div><div class="meter"><i style="width:${s}%;background:${c}"></i></div><p class="small" style="margin:0">${L.sec_lv}: <b style="color:${c}">${lvl}</b>. ${tip}</p>`;
+};
+$('#secBtn').onclick = () => calcSec(false);
+
+/* ---------- finance ---------- */
+const calcFin = quiet => {
+  const inc = +$('#inc').value, exp = +$('#exp').value, g = +$('#goalPct').value || 0;
+  if (!inc) { if (!quiet) { toast(L.t_inc); $('#inc').focus(); } return; }
+  const bal = inc-exp, need = inc*g/100, rate = bal/inc*100;
+  const o = $('#finOut'); o.classList.add('show'); finShown = true;
+  const row = (l,v,c='') => `<div class="row" style="justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"><span class="mut">${l}</span><b style="${c}">${v}</b></div>`;
+  o.innerHTML = row(L.fr[0], kzt(bal), bal<0?'color:var(--bad)':'color:var(--ok)') + row(L.fr[1]+' ('+g+'%)', kzt(need)) + row(L.fr[2], fmt(rate,{maximumFractionDigits:1})+'%') + row(L.fr[3], kzt(Math.max(bal,0)*12)) +
+    `<p class="small" style="margin:12px 0 0">${bal<0?L.fTip[0]:bal>=need?L.fTip[1]:L.fTip[2].replace('{x}',kzt(need-bal))}</p>`;
+};
+$('#finBtn').onclick = () => calcFin(false);
+
+/* ---------- QR ---------- */
+let qrT;
+const makeQR = () => {
+  const v = $('#qrIn').value.trim() || SITE, box = $('#qrBox');
+  if (typeof QRCode === 'undefined') { box.innerHTML = `<p style="color:#0f172a;text-align:center;font-size:14px">${L.qr_fail}</p>`; return; }
+  box.innerHTML = '';
+  new QRCode(box, {text:v, width:240, height:240, colorDark:'#0a1224', colorLight:'#ffffff', correctLevel:QRCode.CorrectLevel.M});
+};
+$('#qrIn').addEventListener('input', () => { clearTimeout(qrT); qrT = setTimeout(makeQR, 250); });
+$('#qrReset').onclick = () => { $('#qrIn').value = SITE; makeQR(); };
+$('#qrDl').onclick = () => {
+  const c = $('#qrBox canvas'); if (!c) return;
+  try { const a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = 'cybershield-qr.png'; document.body.appendChild(a); a.click(); a.remove(); } catch(e) {}
+  $('#qrMsg').textContent = L.qr_hint;
+};
+window.addEventListener('load', makeQR);
+
+/* ---------- contacts ---------- */
+$('#contacts').innerHTML = [
+  CONFIG.email && `<a href="mailto:${esc(CONFIG.email)}">✉ ${esc(CONFIG.email)}</a>`,
+  CONFIG.telegram && `<a href="${esc(CONFIG.telegram)}" target="_blank" rel="noopener">Telegram</a>`,
+  CONFIG.phone && `<a href="tel:${esc(CONFIG.phone.replace(/\s/g,''))}">☎ ${esc(CONFIG.phone)}</a>`
+].filter(Boolean).join('');
+
+/* ---------- language switch ---------- */
+const setLang = l => {
+  lang = l; L = T[l];
+  try { localStorage.setItem('cs_lang', l); } catch(e) {}
+  applyStatic(); renderSections(); renderDash(); renderInc(); renderQ(); pwUpd(); resetFeed();
+  if (secShown) calcSec(true);
+  if (finShown) calcFin(true);
+  if ($('#qrMsg').textContent) $('#qrMsg').textContent = L.qr_hint;
+  if (typeof QRCode === 'undefined' && document.readyState === 'complete') makeQR();
+};
+document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang(b.dataset.lang));
+setLang(lang);
+document.querySelectorAll('.reveal,[data-count]').forEach(el => io.observe(el));
+setInterval(pushEv, 2600);
+setInterval(() => $('#clock').textContent = new Date().toLocaleTimeString(L.loc,{hour12:false}), 1000);
+
+/* ---------- nav, toast, up ---------- */
+const links = $('#links');
+$('#burger').onclick = () => { const o = links.classList.toggle('open'); $('#burger').setAttribute('aria-expanded', o); };
+links.addEventListener('click', e => { if (e.target.tagName==='A') links.classList.remove('open'); });
+const secs = [...document.querySelectorAll('section[id]')];
+const upBtn = $('#up');
+addEventListener('scroll', () => {
+  upBtn.classList.toggle('show', scrollY > 600);
+  let cur = ''; secs.forEach(s => { if (s.getBoundingClientRect().top < 120) cur = s.id; });
+  links.querySelectorAll('a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#'+cur));
+}, {passive:true});
+upBtn.onclick = () => scrollTo({top:0});
+let tt;
+function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 3200); }
+}
+</script>
+</body>
+</html>
