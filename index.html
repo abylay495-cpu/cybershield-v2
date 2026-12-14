@@ -165,11 +165,72 @@ tr:last-child td{border-bottom:0}
 .qrbox img,.qrbox canvas{max-width:100%;height:auto!important}
 
 /* pricing */
-.price{display:flex;flex-direction:column}
-.price.hot{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 20px 60px #22d3ee1a}
-.price .amt{font:700 32px Unbounded,sans-serif;margin:8px 0 4px}
-.price ul{list-style:none;padding:0;margin:18px 0 24px;display:grid;gap:8px;font-size:15px;color:var(--mut);flex:1}
-.price li:before{content:"✓";color:var(--acc);margin-right:10px;font-weight:700}
+.pctl{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px 24px;margin-bottom:34px}
+.bill{display:inline-flex;background:#081022;border:1px solid var(--line);border-radius:12px;padding:4px;flex:none}
+.bill button{font:600 14px Inter,sans-serif;color:var(--mut);background:none;border:0;border-radius:9px;padding:0 16px;min-height:40px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.bill button[aria-pressed=true]{background:var(--acc);color:#04111c}
+.bill em{font-style:normal;font-size:12px;font-weight:700;padding:2px 7px;border-radius:99px;background:#10b98126;color:#34d399}
+.bill button[aria-pressed=true] em{background:#04111c;color:var(--acc)}
+.team{flex:1 1 380px;max-width:600px}
+.team label{margin:0;font-size:14px;color:var(--ink)}
+.team-v{font:700 18px Unbounded,sans-serif;white-space:nowrap}
+.range{-webkit-appearance:none;appearance:none;width:100%;height:8px;min-height:0;padding:0;border:0;border-radius:9px;margin:14px 0 4px;background:linear-gradient(90deg,var(--acc) var(--p,3%),var(--line) var(--p,3%));cursor:pointer}
+.range::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:5px solid var(--acc);box-shadow:0 0 0 6px #22d3ee22}
+.range::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:5px solid var(--acc);box-shadow:0 0 0 6px #22d3ee22}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips button{font:600 13px Inter,sans-serif;color:var(--mut);background:#081022;border:1px solid var(--line);border-radius:99px;padding:0 13px;min-height:34px;cursor:pointer}
+.chips button[aria-pressed=true]{color:var(--acc);border-color:var(--acc);background:#22d3ee12}
+.plans{display:grid;gap:18px;grid-template-columns:repeat(4,1fr);align-items:stretch}
+@media(max-width:1120px){.plans{grid-template-columns:repeat(2,1fr);row-gap:30px}}
+@media(max-width:640px){.plans{grid-template-columns:1fr}.plan.pop{order:-1}.plan-sub{min-height:0}}
+.plan{position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:30px 24px 26px;transition:border-color .2s,box-shadow .2s,opacity .2s}
+.plan.pop{background:linear-gradient(180deg,#0e2a3e,var(--panel) 42%);border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 24px 70px #22d3ee26}
+@media(min-width:1121px){.plan.pop{transform:translateY(-10px)}}
+.plan.rec:not(.pop){border-color:var(--ok);box-shadow:0 0 0 1px var(--ok)}
+.plan.dim{opacity:.55}
+.plan-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--acc);color:#04111c;font:700 12px Inter,sans-serif;padding:5px 14px;border-radius:99px;white-space:nowrap;box-shadow:0 6px 20px #22d3ee40}
+.plan header{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:30px}
+.plan h3{margin:0;font:700 20px Unbounded,sans-serif}
+.plan-rec{font-size:12px;font-weight:700;color:#34d399;background:#10b98120;border-radius:99px;padding:3px 10px;white-space:nowrap}
+.plan-sub{color:var(--mut);font-size:14px;line-height:1.45;margin:8px 0 16px;min-height:42px}
+.plan-price{min-height:88px;display:flex;flex-direction:column;justify-content:flex-end}
+.plan-price s{color:var(--mut);font-size:14px}
+.plan-price b{font:700 clamp(26px,2.3vw,34px) Unbounded,sans-serif;line-height:1.15}
+.plan-price span{color:var(--mut);font-size:13px;margin-top:4px}
+.plan-tot{font-size:13px;line-height:1.5;background:#081022;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:16px 0;min-height:64px}
+.plan-tot b{color:var(--ink)}
+.plan-tot .sv{color:#34d399}
+.plan-tot.warn{color:#fbbf24;border-color:#f59e0b55;background:#f59e0b10}
+.plan-cta{width:100%}
+.plan-inc{font-size:13px;font-weight:600;margin:22px 0 10px}
+.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:9px;font-size:14px;line-height:1.45;color:var(--mut)}
+.plan:not(:first-child) ul{margin-top:0}
+.plan:first-child ul{margin-top:22px}
+.plan li{display:grid;grid-template-columns:18px 1fr;gap:8px}
+.plan li:before{content:"✓";color:var(--acc);font-weight:700}
+.trust{list-style:none;padding:0;margin:36px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px 28px;font-size:14px;color:var(--mut)}
+.trust li{display:flex;align-items:center;gap:8px}
+.trust svg{width:18px;height:18px;color:var(--ok);flex:none}
+.cmp-w{margin-top:24px;overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.cmp{min-width:780px}
+.cmp th,.cmp td{padding:13px 16px;border-bottom:1px solid var(--line)}
+.cmp thead th{background:var(--panel);font:700 14px Unbounded,sans-serif;color:var(--ink);text-align:center}
+.cmp thead th:first-child{text-align:left;font:600 12px Inter,sans-serif;color:var(--mut)}
+.cmp tbody th{font-weight:500;color:var(--ink);font-size:14px}
+.cmp tbody th,.cmp thead th:first-child{position:sticky;left:0;background:var(--panel);z-index:1}
+.cmp td{text-align:center;font-size:14px}
+.cmp .pop{background:#22d3ee0e}
+.cmp tr.grp th{background:#081022;color:var(--acc);font:600 12px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.06em}
+.cmp .yes{color:var(--ok);font-weight:700;font-size:16px}
+.cmp .no{color:#3b4a6b}
+.dlg{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:26px;width:min(480px,calc(100% - 32px));max-height:calc(100% - 32px)}
+.dlg::backdrop{background:#020617cc;backdrop-filter:blur(4px)}
+.dlg h3{margin:0;font:700 20px Unbounded,sans-serif}
+.dlg-x{background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;width:40px;height:40px;cursor:pointer;flex:none}
+.dlg-sum{background:#081022;border:1px solid var(--line);border-radius:12px;padding:6px 14px;margin:16px 0 18px;font-size:14px}
+.dlg-sum div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
+.dlg-sum div:last-child{border:0}
+.dlg-sum span{color:var(--mut)}
 
 /* help */
 .sos{background:linear-gradient(135deg,#3b0a1a,#1a0f2e);border:1px solid #f43f5e55;border-radius:20px;padding:32px;display:grid;grid-template-columns:1.3fr 1fr;gap:32px}
@@ -424,10 +485,37 @@ footer h4{font-size:14px;margin:0 0 10px}
 <!-- PRICING -->
 <section id="pricing">
   <div class="wrap">
-    <div class="head reveal"><span class="tag" data-t="p_tag"></span><h2 data-t="p_title"></h2><p class="lead" data-t="p_lead"></p></div>
-    <div class="grid g3" id="priceGrid"></div>
+    <div class="head reveal" style="text-align:center"><span class="tag" data-t="p_tag"></span><h2 data-t="p_title"></h2><p class="lead" style="margin-inline:auto" data-t="p_lead"></p></div>
+    <div class="pctl">
+      <div class="bill" role="group" aria-label="Billing period">
+        <button type="button" id="billM" data-t="p_m"></button>
+        <button type="button" id="billY"><span data-t="p_y"></span><em data-t="p_save"></em></button>
+      </div>
+      <div class="team">
+        <div class="row" style="justify-content:space-between"><label for="pTeam" data-t="p_team"></label><span class="team-v"><span id="pTeamV">10</span> <span class="mut small" id="pTeamU"></span></span></div>
+        <input type="range" class="range" id="pTeam" min="1" max="301" value="10">
+        <div class="chips" id="pChips"></div>
+      </div>
+    </div>
+    <div class="plans" id="priceGrid"></div>
+    <ul class="trust" id="pTrust"></ul>
+    <div style="text-align:center;margin-top:28px"><button type="button" class="btn s" id="cmpBtn" aria-expanded="false" aria-controls="cmpWrap"></button></div>
+    <div class="cmp-w" id="cmpWrap" hidden><table class="cmp" id="cmpTable"></table></div>
+    <p class="small mut" style="text-align:center;margin:18px 0 0" data-t="p_note"></p>
   </div>
 </section>
+
+<dialog class="dlg" id="planDlg" aria-labelledby="dlgT">
+  <form id="planForm" novalidate>
+    <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h3 id="dlgT"></h3><button type="button" class="dlg-x" id="dlgX">✕</button></div>
+    <div class="dlg-sum" id="dlgSum"></div>
+    <div class="f"><label for="lName" data-t="m_name"></label><input id="lName" autocomplete="name" data-tp="ph_name"></div>
+    <div class="f"><label for="lCo" data-t="m_co"></label><input id="lCo" autocomplete="organization"></div>
+    <div class="f"><label for="lCt" data-t="m_ct"></label><input id="lCt" autocomplete="email"></div>
+    <button class="btn p" style="width:100%" data-t="m_send"></button>
+    <p class="small mut" style="margin:12px 0 0" data-t="m_hint"></p>
+  </form>
+</dialog>
 
 <!-- SOS -->
 <section id="sos" class="alt">
@@ -547,13 +635,31 @@ kk: {
   fTip:['Шығыс кірістен асып тұр. Міндетті емес шығындарды қысқартыңыз.','Мақсатқа жетіп тұрсыз. Артық қаражатты резерв қорына салыңыз.','Мақсатқа жету үшін айына тағы {x} үнемдеу керек.'],
   qr_title:'QR-код генераторы', qr_lead:'Сайтқа, Google Forms немесе кез келген сілтемеге QR-код жасаңыз. Плакатқа, визиткаға немесе таныстыруға ыңғайлы.',
   qr_in_l:'Сілтеме немесе мәтін', qr_dl:'PNG жүктеп алу', qr_reset:'Сайт сілтемесін қою', qr_hint:'Жүктелмесе: QR суретін оң жақпен басып, «Сақтау» таңдаңыз.', qr_fail:'QR кітапханасы жүктелмеді',
-  p_tag:'Тарифтер', p_title:'Компания көлеміне сай жоспар', p_lead:'MVP кезеңіндегі болжамды бағалар.', p_pop:'Танымал', p_go:'Бастау', p_contact:'Байланысу',
-  plans:[['Старт','Тегін','Жеке тұлғалар мен шағын командаларға',['5 қолданушыға дейін','Инцидент журналы','Фишинг тесті','Құпиясөз аудиті']],['Бизнес','15 000 ₸','айына, 50 қолданушыға дейін',['Старт жоспарындағы бәрі','Тәуекел скорингі','Толық аналитика дашборды','Апталық PDF есеп','Telegram хабарламалары']],['Enterprise','Келісім','ірі ұйымдар мен мекемелерге',['Шексіз қолданушы','Жеке сервер (on-premise)','SIEM жүйелерімен интеграция','24/7 қолдау','Қызметкерлерді оқыту']]],
+  p_tag:'Тарифтер', p_title:'Командаңызға сай қорғаныс жоспары', p_lead:'Тегін бастаңыз, компания өскен сайын жоспарды кеңейтіңіз. Төлем тек белсенді қолданушылар үшін алынады.',
+  p_m:'Ай сайын', p_y:'Жылдық', p_save:'−20%', p_team:'Командаңызда қанша адам бар?', p_users:'адам',
+  p_per:'/ қолданушы / ай', p_free_s:'әрқашан тегін', p_custom:'Келісім', p_custom_s:'жеке баға және SLA',
+  p_tot:'{n} адамға: <b>{x}</b> / ай', p_ytot:'Жылына {x} төленеді · <span class="sv">{s} үнем</span>', p_over:'Командаңыз бұл жоспардың шегінен ({n} адам) асады',
+  p_free_note:'Банк картасы қажет емес', p_ent_note:'Жеке ұсыныс 1 жұмыс күнінде', p_permo:' / ай', p_peryr:' / жыл',
+  p_pop:'Ең танымал', p_rec:'Сізге сәйкес', p_cta:['Тегін бастау','14 күн тегін сынау','14 күн тегін сынау','Сатумен байланысу'],
+  p_inc:'{p} жоспарындағының бәрі, және:', p_cmp:'Барлық мүмкіндіктерді салыстыру', p_cmp_h:'Салыстыруды жасыру', p_feat:'Мүмкіндік',
+  p_trust:['14 күн тегін сынақ','Банк картасы қажет емес','Кез келген уақытта тоқтатуға болады','Деректер Қазақстанда сақталады','Kaspi, карта немесе шот-фактура'],
+  p_note:'MVP кезеңіндегі болжамды бағалар. Бағаларға ҚҚС кірмейді.',
+  plans:[['Старт','Жеке тұлғалар мен шағын командаларға',['5 қолданушыға дейін','Инцидент журналы','Фишинг тесті','Құпиясөз аудиті','30 күндік тарих','Email арқылы қолдау']],
+    ['Бизнес','Өсіп келе жатқан шағын және орта бизнеске',['50 қолданушыға дейін','Тәуекелді автоматты бағалау','Толық аналитика дашборды','Telegram хабарламалары','Апталық PDF есеп','Айына 1 фишинг-симуляция','24 сағат ішінде жауап']],
+    ['Про','IT бөлімі бар компанияларға',['300 қолданушыға дейін','Шексіз фишинг-симуляция','Оқыту курстары мен сертификаттар','SSO және міндетті 2FA','API және webhook','Рөлдер мен аудит журналы','4 сағат ішінде жауап']],
+    ['Enterprise','Ірі ұйымдар мен мемлекеттік мекемелерге',['Шексіз қолданушы','Жеке сервер (on-premise)','SIEM жүйелерімен интеграция','24/7 SOC мониторинг','Жеке менеджер','SLA 99,9%','Қызметкерлерді офлайн оқыту']]],
+  cmp:[['Негізгі',[['Қолданушылар','5','50','300','∞'],['Деректер тарихы','30 күн','1 жыл','3 жыл','Шексіз'],['Инцидент журналы',1,1,1,1],['Құпиясөз аудиті',1,1,1,1]]],
+    ['Талдау және есеп',[['Тәуекел скорингі',0,1,1,1],['Аналитика дашборды','Негізгі','Толық','Толық','Толық + жеке'],['PDF есептер',0,'Апта сайын','Күн сайын','Күн сайын'],['Telegram хабарламалары',0,1,1,1],['API және webhook',0,0,1,1]]],
+    ['Оқыту',[['Фишинг тесті',1,1,1,1],['Фишинг-симуляциялар',0,'1 / ай','Шексіз','Шексіз'],['Курстар мен сертификаттар',0,0,1,1],['Офлайн тренинг',0,0,0,1]]],
+    ['Қауіпсіздік және басқару',[['Міндетті 2FA',0,1,1,1],['SSO (Google, Microsoft)',0,0,1,1],['Рөлдер мен аудит журналы',0,0,1,1],['SIEM интеграциясы',0,0,0,1],['Жеке сервер (on-premise)',0,0,0,1]]],
+    ['Қолдау',[['Байланыс арнасы','Email','Email, Telegram','Email, Telegram, телефон','24/7 жеке желі'],['Жауап уақыты','72 сағ','24 сағ','4 сағ','30 мин'],['SLA',0,0,'99,5%','99,9%'],['Жеке менеджер',0,0,0,1]]]],
+  m_title:'Өтінім', m_plan:'Жоспар', m_team:'Команда', m_bill:'Төлем', m_sum:'Болжамды сома', m_name:'Аты-жөні', m_co:'Компания', m_ct:'Телефон немесе email', m_send:'Өтінімді жіберу',
+  m_ok:'Рахмет! Менеджер 1 жұмыс күні ішінде хабарласады.', m_fill:'Аты-жөні мен байланысты толтырыңыз', m_close:'Жабу', m_hint:'MVP режимі: өтінім осы браузерде сақталады.',
   s_tag:'Шұғыл көмек', s_title:'Шабуылға ұшырадыңыз ба? Алғашқы 5 қадам',
   sos:['Құрылғыны интернеттен ажыратыңыз (Wi-Fi, кабель).','Ештеңені өшірмеңіз және жоймаңыз — дәлелдер сақталсын.','Басқа құрылғыдан құпиясөздерді ауыстырып, 2FA қосыңыз.','Банкке хабарласып, карталарды уақытша бұғаттаңыз.','Инцидентті тіркеп, мамандарға хабарлаңыз.'],
   cert_d:'Қазақстанның компьютерлік инциденттерге әрекет ету қызметі', police_t:'Полиция', police_d:'Алаяқтық пен ақша ұрлығы туралы арыз', s_btn:'Платформада тіркеу',
   fq_title:'Жиі қойылатын сұрақтар',
-  faq:[['CyberShield деген не?','Шағын және орта бизнеске арналған киберқауіпсіздік порталы: инциденттерді тіркеу, тәуекелді бағалау, аналитика және қызметкерлерді оқыту бір жерде.'],['Жобаның мақсаты қандай?','Қазақстандағы шағын және орта бизнестің киберқауіпсіздік деңгейін арттыру және қызметкерлердің цифрлық сауаттылығын көтеру.'],['Құпиясөз тексергенде деректерім сақтала ма?','Жоқ. Тексеру толығымен браузерде жүреді, ешқандай серверге жіберілмейді. Соған қарамастан нақты құпиясөзді емес, ұқсас мысалды енгізуді ұсынамыз.'],['Инцидент тіркегеннен кейін не болады?','Өтінім автоматты нөмір алып, журналға түседі. Толық нұсқада жауапты маманға хабарлама жіберіледі.'],['Фишинг хатты қалай тануға болады?','Жіберуші доменін тексеріңіз, асығыстыққа сенбеңіз, күтпеген тіркемелерді ашпаңыз және ешқашан CVV, SMS-код немесе құпиясөзді хат арқылы жібермеңіз.'],['Платформа қазір қандай кезеңде?','Қазір MVP (алғашқы жұмыс нұсқасы). Дашбордтағы сандар — мысал деректер. Келесі кезеңде нақты деректер базасы мен Telegram-бот қосылады.']],
+  faq:[['CyberShield деген не?','Шағын және орта бизнеске арналған киберқауіпсіздік порталы: инциденттерді тіркеу, тәуекелді бағалау, аналитика және қызметкерлерді оқыту бір жерде.'],['Жобаның мақсаты қандай?','Қазақстандағы шағын және орта бизнестің киберқауіпсіздік деңгейін арттыру және қызметкерлердің цифрлық сауаттылығын көтеру.'],['Құпиясөз тексергенде деректерім сақтала ма?','Жоқ. Тексеру толығымен браузерде жүреді, ешқандай серверге жіберілмейді. Соған қарамастан нақты құпиясөзді емес, ұқсас мысалды енгізуді ұсынамыз.'],['Инцидент тіркегеннен кейін не болады?','Өтінім автоматты нөмір алып, журналға түседі. Толық нұсқада жауапты маманға хабарлама жіберіледі.'],['Фишинг хатты қалай тануға болады?','Жіберуші доменін тексеріңіз, асығыстыққа сенбеңіз, күтпеген тіркемелерді ашпаңыз және ешқашан CVV, SMS-код немесе құпиясөзді хат арқылы жібермеңіз.'],['Платформа қазір қандай кезеңде?','Қазір MVP (алғашқы жұмыс нұсқасы). Дашбордтағы сандар — мысал деректер. Келесі кезеңде нақты деректер базасы мен Telegram-бот қосылады.'],['Тегін сынақ мерзімі біткенде не болады?','14 күннен кейін аккаунт автоматты түрде тегін «Старт» жоспарына ауысады. Деректер сақталады, ал төлем тек сіз растағаннан кейін басталады.'],['Жоспарды кейін ауыстыруға бола ма?','Иә, кез келген уақытта. Жоғары жоспарға өткенде айырма күн бойынша есептеледі, ал төмендегенде қалдық келесі төлемге аударылады.'],['Қалай төлеуге болады?','Kaspi, банк картасы немесе заңды тұлғалар үшін шот-фактура арқылы. Жылдық төлемде 20% жеңілдік беріледі.']],
   ft_desc:'Киберқауіпсіздік пен қаржылық сауаттылықты біріктіретін бірыңғай веб-портал.', ft_platform:'Платформа', ft_tools:'Құралдар', ft_help:'Көмек', ft_made:'Жасалған: Turan · MVP v3.1',
   t_fill:'Аты-жөні мен сипаттаманы толтырыңыз', t_ok:'Өтінім қабылданды: ', t_pw:'Алдымен құпиясөз мысалын енгізіңіз', t_inc:'Айлық кірісті енгізіңіз',
   feed:[['bad','Бұғатталды','Фишингтік хат · bank-kz-verify.com'],['warn','Ескерту','5 сәтсіз кіру әрекеті · 185.22.x.x'],['ok','Таза','Тіркеме тексерілді · invoice.pdf'],['bad','Бұғатталды','Троян · update_setup.exe'],['info','Ақпарат','Жаңа құрылғыдан кіру · Алматы'],['warn','Ескерту','DDoS белгілері · 12k сұраныс/сек'],['ok','Таза','VPN қосылымы расталды']],
@@ -619,13 +725,31 @@ ru: {
   fTip:['Расходы превышают доход. Сократите необязательные траты.','Вы достигаете цели. Излишек направьте в резервный фонд.','Чтобы достичь цели, нужно экономить ещё {x} в месяц.'],
   qr_title:'Генератор QR-кодов', qr_lead:'Создайте QR-код для сайта, Google Forms или любой ссылки. Удобно для плаката, визитки или презентации.',
   qr_in_l:'Ссылка или текст', qr_dl:'Скачать PNG', qr_reset:'Вставить ссылку сайта', qr_hint:'Если не скачалось: нажмите на QR правой кнопкой и выберите «Сохранить».', qr_fail:'Библиотека QR не загрузилась',
-  p_tag:'Тарифы', p_title:'План под размер компании', p_lead:'Ориентировочные цены на этапе MVP.', p_pop:'Популярный', p_go:'Начать', p_contact:'Связаться',
-  plans:[['Старт','Бесплатно','Для частных лиц и небольших команд',['До 5 пользователей','Журнал инцидентов','Фишинг-тест','Аудит паролей']],['Бизнес','15 000 ₸','в месяц, до 50 пользователей',['Всё из тарифа Старт','Скоринг рисков','Полный дашборд аналитики','Еженедельный PDF-отчёт','Уведомления в Telegram']],['Enterprise','По договору','для крупных организаций и учреждений',['Без ограничений пользователей','Собственный сервер (on-premise)','Интеграция с SIEM','Поддержка 24/7','Обучение сотрудников']]],
+  p_tag:'Тарифы', p_title:'План защиты под вашу команду', p_lead:'Начните бесплатно и расширяйте план по мере роста компании. Оплата — только за активных пользователей.',
+  p_m:'Помесячно', p_y:'За год', p_save:'−20%', p_team:'Сколько человек в вашей команде?', p_users:'чел.',
+  p_per:'/ пользователь / мес', p_free_s:'бесплатно навсегда', p_custom:'По договору', p_custom_s:'индивидуальная цена и SLA',
+  p_tot:'Для {n} чел.: <b>{x}</b> / мес', p_ytot:'{x} в год · <span class="sv">экономия {s}</span>', p_over:'Ваша команда больше лимита этого плана ({n} чел.)',
+  p_free_note:'Банковская карта не нужна', p_ent_note:'Индивидуальное предложение за 1 рабочий день', p_permo:' / мес', p_peryr:' / год',
+  p_pop:'Самый популярный', p_rec:'Подходит вам', p_cta:['Начать бесплатно','14 дней бесплатно','14 дней бесплатно','Связаться с продажами'],
+  p_inc:'Всё из плана {p}, а также:', p_cmp:'Сравнить все возможности', p_cmp_h:'Скрыть сравнение', p_feat:'Возможность',
+  p_trust:['14 дней бесплатно','Без банковской карты','Отмена в любой момент','Данные хранятся в Казахстане','Kaspi, карта или счёт'],
+  p_note:'Ориентировочные цены на этапе MVP. Цены указаны без НДС.',
+  plans:[['Старт','Для частных лиц и небольших команд',['До 5 пользователей','Журнал инцидентов','Фишинг-тест','Аудит паролей','История за 30 дней','Поддержка по email']],
+    ['Бизнес','Для растущего малого и среднего бизнеса',['До 50 пользователей','Автоматическая оценка рисков','Полный дашборд аналитики','Уведомления в Telegram','Еженедельный PDF-отчёт','1 фишинг-симуляция в месяц','Ответ в течение 24 часов']],
+    ['Про','Для компаний с IT-отделом',['До 300 пользователей','Безлимитные фишинг-симуляции','Обучающие курсы и сертификаты','SSO и обязательная 2FA','API и webhook','Роли и журнал аудита','Ответ в течение 4 часов']],
+    ['Enterprise','Для крупных организаций и госучреждений',['Без ограничений пользователей','Собственный сервер (on-premise)','Интеграция с SIEM','Мониторинг SOC 24/7','Персональный менеджер','SLA 99,9%','Очное обучение сотрудников']]],
+  cmp:[['Основное',[['Пользователи','5','50','300','∞'],['История данных','30 дней','1 год','3 года','Без ограничений'],['Журнал инцидентов',1,1,1,1],['Аудит паролей',1,1,1,1]]],
+    ['Аналитика и отчёты',[['Скоринг рисков',0,1,1,1],['Дашборд аналитики','Базовый','Полный','Полный','Полный + свой'],['PDF-отчёты',0,'Еженедельно','Ежедневно','Ежедневно'],['Уведомления в Telegram',0,1,1,1],['API и webhook',0,0,1,1]]],
+    ['Обучение',[['Фишинг-тест',1,1,1,1],['Фишинг-симуляции',0,'1 / мес','Безлимитно','Безлимитно'],['Курсы и сертификаты',0,0,1,1],['Очные тренинги',0,0,0,1]]],
+    ['Безопасность и управление',[['Обязательная 2FA',0,1,1,1],['SSO (Google, Microsoft)',0,0,1,1],['Роли и журнал аудита',0,0,1,1],['Интеграция с SIEM',0,0,0,1],['Свой сервер (on-premise)',0,0,0,1]]],
+    ['Поддержка',[['Канал связи','Email','Email, Telegram','Email, Telegram, телефон','Выделенная линия 24/7'],['Время ответа','72 ч','24 ч','4 ч','30 мин'],['SLA',0,0,'99,5%','99,9%'],['Персональный менеджер',0,0,0,1]]]],
+  m_title:'Заявка', m_plan:'План', m_team:'Команда', m_bill:'Оплата', m_sum:'Ориентировочная сумма', m_name:'Имя', m_co:'Компания', m_ct:'Телефон или email', m_send:'Отправить заявку',
+  m_ok:'Спасибо! Менеджер свяжется с вами в течение 1 рабочего дня.', m_fill:'Укажите имя и контакт', m_close:'Закрыть', m_hint:'Режим MVP: заявка сохраняется в этом браузере.',
   s_tag:'Экстренная помощь', s_title:'Вас атаковали? Первые 5 шагов',
   sos:['Отключите устройство от интернета (Wi-Fi, кабель).','Ничего не выключайте и не удаляйте — сохраните доказательства.','С другого устройства смените пароли и включите 2FA.','Позвоните в банк и временно заблокируйте карты.','Зарегистрируйте инцидент и сообщите специалистам.'],
   cert_d:'Служба реагирования на компьютерные инциденты Казахстана', police_t:'Полиция', police_d:'Заявление о мошенничестве и краже денег', s_btn:'Сообщить на платформе',
   fq_title:'Частые вопросы',
-  faq:[['Что такое CyberShield?','Портал кибербезопасности для малого и среднего бизнеса: регистрация инцидентов, оценка рисков, аналитика и обучение сотрудников в одном месте.'],['Какая цель у проекта?','Повысить уровень кибербезопасности малого и среднего бизнеса в Казахстане и цифровую грамотность сотрудников.'],['Сохраняются ли мои данные при проверке пароля?','Нет. Проверка полностью идёт в браузере и никуда не отправляется. Всё равно советуем вводить не настоящий пароль, а похожий пример.'],['Что происходит после регистрации инцидента?','Заявка получает номер и попадает в журнал. В полной версии ответственный специалист получит уведомление.'],['Как распознать фишинговое письмо?','Проверьте домен отправителя, не поддавайтесь спешке, не открывайте неожиданные вложения и никогда не отправляйте CVV, SMS-код или пароль по почте.'],['На каком этапе платформа?','Сейчас это MVP (первая рабочая версия). Цифры в дашборде — демо-данные. На следующем этапе появятся база данных и Telegram-бот.']],
+  faq:[['Что такое CyberShield?','Портал кибербезопасности для малого и среднего бизнеса: регистрация инцидентов, оценка рисков, аналитика и обучение сотрудников в одном месте.'],['Какая цель у проекта?','Повысить уровень кибербезопасности малого и среднего бизнеса в Казахстане и цифровую грамотность сотрудников.'],['Сохраняются ли мои данные при проверке пароля?','Нет. Проверка полностью идёт в браузере и никуда не отправляется. Всё равно советуем вводить не настоящий пароль, а похожий пример.'],['Что происходит после регистрации инцидента?','Заявка получает номер и попадает в журнал. В полной версии ответственный специалист получит уведомление.'],['Как распознать фишинговое письмо?','Проверьте домен отправителя, не поддавайтесь спешке, не открывайте неожиданные вложения и никогда не отправляйте CVV, SMS-код или пароль по почте.'],['На каком этапе платформа?','Сейчас это MVP (первая рабочая версия). Цифры в дашборде — демо-данные. На следующем этапе появятся база данных и Telegram-бот.'],['Что будет после пробного периода?','Через 14 дней аккаунт автоматически перейдёт на бесплатный план «Старт». Данные сохранятся, а оплата начнётся только после вашего подтверждения.'],['Можно ли сменить план позже?','Да, в любой момент. При переходе на более высокий план разница пересчитывается по дням, а при понижении остаток переносится на следующий платёж.'],['Как можно оплатить?','Через Kaspi, банковской картой или по счёту для юридических лиц. При оплате за год — скидка 20%.']],
   ft_desc:'Единый веб-портал, объединяющий кибербезопасность и финансовую грамотность.', ft_platform:'Платформа', ft_tools:'Инструменты', ft_help:'Помощь', ft_made:'Создано: Turan · MVP v3.1',
   t_fill:'Заполните имя и описание', t_ok:'Заявка принята: ', t_pw:'Сначала введите пример пароля', t_inc:'Введите месячный доход',
   feed:[['bad','Заблокировано','Фишинговое письмо · bank-kz-verify.com'],['warn','Внимание','5 неудачных попыток входа · 185.22.x.x'],['ok','Чисто','Вложение проверено · invoice.pdf'],['bad','Заблокировано','Троян · update_setup.exe'],['info','Инфо','Вход с нового устройства · Алматы'],['warn','Внимание','Признаки DDoS · 12k запросов/сек'],['ok','Чисто','VPN-подключение подтверждено']],
@@ -691,13 +815,31 @@ en: {
   fTip:['Expenses exceed income. Cut non-essential spending.','You are meeting your goal. Put the extra into an emergency fund.','To reach your goal, save another {x} per month.'],
   qr_title:'QR code generator', qr_lead:'Create a QR code for a website, Google Forms or any link. Handy for posters, business cards or presentations.',
   qr_in_l:'Link or text', qr_dl:'Download PNG', qr_reset:'Use site link', qr_hint:'If it didn’t download: right-click the QR code and choose “Save image”.', qr_fail:'QR library failed to load',
-  p_tag:'Pricing', p_title:'A plan for every company size', p_lead:'Indicative prices at the MVP stage.', p_pop:'Popular', p_go:'Get started', p_contact:'Contact us',
-  plans:[['Start','Free','For individuals and small teams',['Up to 5 users','Incident log','Phishing test','Password audit']],['Business','₸15,000','per month, up to 50 users',['Everything in Start','Risk scoring','Full analytics dashboard','Weekly PDF report','Telegram notifications']],['Enterprise','Custom','for large organisations and institutions',['Unlimited users','Own server (on-premise)','SIEM integration','24/7 support','Staff training']]],
+  p_tag:'Pricing', p_title:'Protection that fits your team', p_lead:'Start free and scale as your company grows. You only pay for active users.',
+  p_m:'Monthly', p_y:'Yearly', p_save:'−20%', p_team:'How many people are on your team?', p_users:'users',
+  p_per:'/ user / month', p_free_s:'free forever', p_custom:'Custom', p_custom_s:'tailored pricing and SLA',
+  p_tot:'For {n} users: <b>{x}</b> / month', p_ytot:'{x} billed yearly · <span class="sv">you save {s}</span>', p_over:'Your team exceeds this plan’s limit ({n} users)',
+  p_free_note:'No credit card required', p_ent_note:'Custom quote within 1 business day', p_permo:' / month', p_peryr:' / year',
+  p_pop:'Most popular', p_rec:'Best fit', p_cta:['Start for free','Start 14-day trial','Start 14-day trial','Contact sales'],
+  p_inc:'Everything in {p}, plus:', p_cmp:'Compare all features', p_cmp_h:'Hide comparison', p_feat:'Feature',
+  p_trust:['14-day free trial','No credit card required','Cancel anytime','Data stored in Kazakhstan','Kaspi, card or invoice'],
+  p_note:'Indicative prices at the MVP stage. Prices exclude VAT.',
+  plans:[['Start','For individuals and small teams',['Up to 5 users','Incident log','Phishing test','Password audit','30-day history','Email support']],
+    ['Business','For growing small and mid-sized businesses',['Up to 50 users','Automatic risk scoring','Full analytics dashboard','Telegram notifications','Weekly PDF report','1 phishing simulation per month','Response within 24 hours']],
+    ['Pro','For companies with an IT team',['Up to 300 users','Unlimited phishing simulations','Training courses and certificates','SSO and enforced 2FA','API and webhooks','Roles and audit log','Response within 4 hours']],
+    ['Enterprise','For large organisations and public institutions',['Unlimited users','Own server (on-premise)','SIEM integration','24/7 SOC monitoring','Dedicated account manager','99.9% SLA','On-site staff training']]],
+  cmp:[['Core',[['Users','5','50','300','∞'],['Data history','30 days','1 year','3 years','Unlimited'],['Incident log',1,1,1,1],['Password audit',1,1,1,1]]],
+    ['Analytics & reports',[['Risk scoring',0,1,1,1],['Analytics dashboard','Basic','Full','Full','Full + custom'],['PDF reports',0,'Weekly','Daily','Daily'],['Telegram notifications',0,1,1,1],['API and webhooks',0,0,1,1]]],
+    ['Training',[['Phishing test',1,1,1,1],['Phishing simulations',0,'1 / month','Unlimited','Unlimited'],['Courses and certificates',0,0,1,1],['On-site training',0,0,0,1]]],
+    ['Security & control',[['Enforced 2FA',0,1,1,1],['SSO (Google, Microsoft)',0,0,1,1],['Roles and audit log',0,0,1,1],['SIEM integration',0,0,0,1],['Own server (on-premise)',0,0,0,1]]],
+    ['Support',[['Channel','Email','Email, Telegram','Email, Telegram, phone','Dedicated 24/7 line'],['Response time','72 h','24 h','4 h','30 min'],['SLA',0,0,'99.5%','99.9%'],['Account manager',0,0,0,1]]]],
+  m_title:'Request', m_plan:'Plan', m_team:'Team', m_bill:'Billing', m_sum:'Estimated total', m_name:'Name', m_co:'Company', m_ct:'Phone or email', m_send:'Send request',
+  m_ok:'Thank you! A manager will contact you within 1 business day.', m_fill:'Please enter your name and contact', m_close:'Close', m_hint:'MVP mode: your request is stored in this browser.',
   s_tag:'Emergency help', s_title:'Under attack? First 5 steps',
   sos:['Disconnect the device from the internet (Wi-Fi, cable).','Don’t switch off or delete anything — keep the evidence.','From another device, change your passwords and turn on 2FA.','Call your bank and temporarily block your cards.','Report the incident and inform the specialists.'],
   cert_d:'Kazakhstan’s computer incident response service', police_t:'Police', police_d:'Report fraud and theft of money', s_btn:'Report on the platform',
   fq_title:'Frequently asked questions',
-  faq:[['What is CyberShield?','A cybersecurity portal for small and medium businesses: incident reporting, risk assessment, analytics and staff training in one place.'],['What is the goal of the project?','To raise the cybersecurity level of small and medium businesses in Kazakhstan and the digital literacy of their staff.'],['Is my data stored when I check a password?','No. The check runs entirely in your browser and nothing is sent anywhere. Still, we recommend typing a similar example, not your real password.'],['What happens after I report an incident?','The report gets a number and goes into the log. In the full version the responsible specialist is notified.'],['How can I recognise a phishing email?','Check the sender’s domain, don’t give in to urgency, don’t open unexpected attachments, and never send a CVV, SMS code or password by email.'],['What stage is the platform at?','It is an MVP (first working version). Dashboard figures are demo data. The next stage adds a real database and a Telegram bot.']],
+  faq:[['What is CyberShield?','A cybersecurity portal for small and medium businesses: incident reporting, risk assessment, analytics and staff training in one place.'],['What is the goal of the project?','To raise the cybersecurity level of small and medium businesses in Kazakhstan and the digital literacy of their staff.'],['Is my data stored when I check a password?','No. The check runs entirely in your browser and nothing is sent anywhere. Still, we recommend typing a similar example, not your real password.'],['What happens after I report an incident?','The report gets a number and goes into the log. In the full version the responsible specialist is notified.'],['How can I recognise a phishing email?','Check the sender’s domain, don’t give in to urgency, don’t open unexpected attachments, and never send a CVV, SMS code or password by email.'],['What stage is the platform at?','It is an MVP (first working version). Dashboard figures are demo data. The next stage adds a real database and a Telegram bot.'],['What happens when the free trial ends?','After 14 days your account moves to the free Start plan automatically. Your data stays, and billing only begins once you confirm.'],['Can I change my plan later?','Yes, at any time. When you upgrade, the difference is prorated by day; when you downgrade, the balance is carried over to your next payment.'],['How can I pay?','Via Kaspi, bank card, or invoice for legal entities. Paying yearly gives you a 20% discount.']],
   ft_desc:'A single web portal combining cybersecurity and financial literacy.', ft_platform:'Platform', ft_tools:'Tools', ft_help:'Help', ft_made:'Made at Turan · MVP v3.1',
   t_fill:'Please fill in your name and description', t_ok:'Report received: ', t_pw:'Enter an example password first', t_inc:'Enter your monthly income',
   feed:[['bad','Blocked','Phishing email · bank-kz-verify.com'],['warn','Warning','5 failed sign-in attempts · 185.22.x.x'],['ok','Clean','Attachment scanned · invoice.pdf'],['bad','Blocked','Trojan · update_setup.exe'],['info','Info','Sign-in from new device · Almaty'],['warn','Warning','DDoS signs · 12k requests/sec'],['ok','Clean','VPN connection verified']],
@@ -724,7 +866,12 @@ const I = {
   chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
   cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
   bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',
-  lock:'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>'
+  lock:'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+  gift:'<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1c0 0 6 2 6-1s-4-3-6 1"/>',
+  card:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/><path d="m3 3 18 18"/>',
+  undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',
+  pin:'<path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+  wallet:'<path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12v4"/><circle cx="16.5" cy="13.5" r="1.5"/>'
 };
 const ic = (k,c) => `<div class="ico" style="background:${c}1f;color:${c}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg></div>`;
 const cards = (icons, arr) => arr.map(([t,d],i) => `<div class="card reveal vis">${ic(...icons[i])}<h3>${t}</h3><p>${d}</p></div>`).join('');
@@ -752,7 +899,6 @@ const renderSections = () => {
   $('#audGrid').innerHTML = cards([['shield','#22d3ee'],['biz','#3b82f6'],['head','#10b981']], L.aud);
   $('#steps').innerHTML = L.steps.map(([t,d]) => `<div class="card"><h3>${t}</h3><p>${d}</p></div>`).join('');
   $('#featGrid').innerHTML = cards([['list','#22d3ee'],['gauge','#f59e0b'],['chart','#8b5cf6'],['cap','#10b981'],['lock','#3b82f6'],['bell','#f43f5e']], L.feats);
-  $('#priceGrid').innerHTML = L.plans.map(([n,a,s,f],i) => `<div class="card price ${i===1?'hot':''}">${i===1?`<span class="tag" style="align-self:flex-start">${L.p_pop}</span>`:''}<h3>${n}</h3><div class="amt">${a}</div><span class="mut small">${s}</span><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${i===1?'p':'s'}" href="#report">${i===2?L.p_contact:L.p_go}</a></div>`).join('');
   $('#sosSteps').innerHTML = L.sos.map(s => `<li>${s}</li>`).join('');
   $('#faqList').innerHTML = L.faq.map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
   $('#incHead').innerHTML = L.th.map(h => `<th>${h}</th>`).join('');
@@ -928,6 +1074,83 @@ $('#qrDl').onclick = () => {
 };
 window.addEventListener('load', makeQR);
 
+
+/* ---------- pricing ---------- */
+const PLANS = [{m:0,max:5},{m:1490,max:50},{m:2990,max:300},{m:null,max:Infinity}]; // ₸ / user / month
+const POP = 1, YEAR_OFF = 0.2, TEAM_MAX = 301, CHIPS = [5,10,25,50,100,301];
+let yearly = true, team = 10, cmpOpen = false, pickPlan = 0;
+const unit = p => yearly ? Math.round(p.m*(1-YEAR_OFF)/10)*10 : p.m;
+const recIdx = n => n<=5 ? 0 : n<=50 ? 1 : n<=300 ? 2 : 3;
+const teamTxt = n => n >= TEAM_MAX ? '300+' : String(n);
+const usersWord = n => lang==='en' && n===1 ? 'user' : L.p_users;
+const fill = (str, o) => str.replace(/\{(\w)\}/g, (_,k) => o[k]);
+const planCost = (i, n) => { const p = PLANS[i]; if (p.m === null || n > p.max) return null; const u = unit(p); return {u, mo:u*n, yr:u*n*12, save:(p.m-u)*n*12}; };
+const renderPricing = () => {
+  const n = team, rec = recIdx(n);
+  $('#billM').setAttribute('aria-pressed', !yearly); $('#billY').setAttribute('aria-pressed', yearly);
+  $('#pTeamV').textContent = teamTxt(n); $('#pTeamU').textContent = usersWord(n);
+  const r = $('#pTeam'); r.value = n; r.style.setProperty('--p', ((n-1)/(TEAM_MAX-1)*100)+'%'); r.setAttribute('aria-valuetext', teamTxt(n)+' '+usersWord(n));
+  $('#pChips').innerHTML = CHIPS.map(c => `<button type="button" data-n="${c}" aria-pressed="${c===n}">${teamTxt(c)}</button>`).join('');
+  $('#priceGrid').innerHTML = PLANS.map((p,i) => {
+    const [name, sub, feats] = L.plans[i], over = n > p.max, c = planCost(i, n);
+    let price, per, tot, warn = false;
+    if (p.m === 0) { price = `<b>${kzt(0)}</b>`; per = L.p_free_s; }
+    else if (p.m === null) { price = `<b>${L.p_custom}</b>`; per = L.p_custom_s; }
+    else { price = (yearly ? `<s>${kzt(p.m)}</s>` : '') + `<b>${kzt(unit(p))}</b>`; per = L.p_per; }
+    if (over) { tot = fill(L.p_over, {n:p.max}); warn = true; }
+    else if (p.m === 0) tot = L.p_free_note;
+    else if (p.m === null) tot = L.p_ent_note;
+    else tot = fill(L.p_tot, {n:teamTxt(n), x:kzt(c.mo)}) + (yearly ? '<br>' + fill(L.p_ytot, {x:kzt(c.yr), s:kzt(c.save)}) : '');
+    return `<article class="plan${i===POP?' pop':''}${i===rec?' rec':''}${over?' dim':''}">
+      ${i===POP ? `<span class="plan-badge">★ ${L.p_pop}</span>` : ''}
+      <header><h3>${name}</h3>${i===rec ? `<span class="plan-rec">✓ ${L.p_rec}</span>` : ''}</header>
+      <p class="plan-sub">${sub}</p>
+      <div class="plan-price">${price}<span>${per}</span></div>
+      <p class="plan-tot${warn?' warn':''}">${tot}</p>
+      <button type="button" class="btn ${i===POP||(i===rec&&rec!==POP)?'p':'s'} plan-cta" data-plan="${i}">${L.p_cta[i]}</button>
+      ${i>0 ? `<p class="plan-inc">${fill(L.p_inc, {p:L.plans[i-1][0]})}</p>` : ''}
+      <ul>${feats.map(f => `<li>${f}</li>`).join('')}</ul>
+    </article>`;
+  }).join('');
+  const tIco = ['gift','card','undo','pin','wallet'];
+  $('#pTrust').innerHTML = L.p_trust.map((t,i) => `<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[tIco[i]]}</svg>${t}</li>`).join('');
+  $('#cmpBtn').textContent = (cmpOpen ? L.p_cmp_h : L.p_cmp) + (cmpOpen ? ' ↑' : ' ↓');
+  $('#cmpBtn').setAttribute('aria-expanded', cmpOpen); $('#cmpWrap').hidden = !cmpOpen;
+  const cell = (x,i) => `<td class="${i===POP?'pop':''}">${x===1?'<span class="yes" aria-label="✓">✓</span>':x===0?'<span class="no" aria-label="—">—</span>':x}</td>`;
+  $('#cmpTable').innerHTML = `<thead><tr><th scope="col">${L.p_feat}</th>${L.plans.map((p,i) => `<th scope="col" class="${i===POP?'pop':''}">${p[0]}</th>`).join('')}</tr></thead><tbody>` +
+    L.cmp.map(([g,rows]) => `<tr class="grp"><th colspan="5" scope="colgroup">${g}</th></tr>` + rows.map(([l,...v]) => `<tr><th scope="row">${l}</th>${v.map(cell).join('')}</tr>`).join('')).join('') + '</tbody>';
+  if ($('#planDlg').open) fillDlg();
+};
+const fillDlg = () => {
+  const i = pickPlan, c = planCost(i, team);
+  const sum = PLANS[i].m === 0 ? kzt(0) : !c ? L.p_custom : yearly ? kzt(c.yr) + L.p_peryr : kzt(c.mo) + L.p_permo;
+  $('#dlgT').textContent = L.m_title + ': ' + L.plans[i][0];
+  $('#dlgX').setAttribute('aria-label', L.m_close);
+  $('#dlgSum').innerHTML = [[L.m_plan, L.plans[i][0]], [L.m_team, teamTxt(team)+' '+usersWord(team)], [L.m_bill, yearly ? L.p_y : L.p_m], [L.m_sum, `<b>${sum}</b>`]].map(([a,b]) => `<div><span>${a}</span><span style="color:var(--ink)">${b}</span></div>`).join('');
+};
+$('#billM').onclick = () => { yearly = false; renderPricing(); };
+$('#billY').onclick = () => { yearly = true; renderPricing(); };
+$('#pTeam').addEventListener('input', e => { team = +e.target.value; renderPricing(); });
+$('#pChips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { team = +b.dataset.n; renderPricing(); } });
+$('#cmpBtn').onclick = () => { cmpOpen = !cmpOpen; renderPricing(); if (cmpOpen) $('#cmpWrap').scrollIntoView({behavior:'smooth', block:'nearest'}); };
+const dlg = $('#planDlg');
+$('#priceGrid').addEventListener('click', e => {
+  const b = e.target.closest('[data-plan]'); if (!b) return;
+  pickPlan = +b.dataset.plan; fillDlg();
+  if (dlg.showModal) { dlg.showModal(); $('#lName').focus(); } else location.hash = '#report';
+});
+$('#dlgX').onclick = () => dlg.close();
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+$('#planForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const n = $('#lName').value.trim(), ct = $('#lCt').value.trim();
+  if (!n || !ct) { toast(L.m_fill); (n ? $('#lCt') : $('#lName')).focus(); return; }
+  let leads = []; try { leads = JSON.parse(localStorage.getItem('cs_leads')||'[]'); } catch(err) {}
+  leads.unshift({t:new Date().toISOString(), plan:T.en.plans[pickPlan][0], team, yearly, name:n, company:$('#lCo').value.trim(), contact:ct});
+  try { localStorage.setItem('cs_leads', JSON.stringify(leads.slice(0,50))); } catch(err) {}
+  dlg.close(); e.target.reset(); applyStatic(); toast(L.m_ok);
+});
+
 /* ---------- contacts ---------- */
 $('#contacts').innerHTML = [
   CONFIG.email && `<a href="mailto:${esc(CONFIG.email)}">✉ ${esc(CONFIG.email)}</a>`,
@@ -939,7 +1162,7 @@ $('#contacts').innerHTML = [
 const setLang = l => {
   lang = l; L = T[l];
   try { localStorage.setItem('cs_lang', l); } catch(e) {}
-  applyStatic(); renderSections(); renderDash(); renderInc(); renderQ(); pwUpd(); resetFeed();
+  applyStatic(); renderSections(); renderPricing(); renderDash(); renderInc(); renderQ(); pwUpd(); resetFeed();
   if (secShown) calcSec(true);
   if (finShown) calcFin(true);
   if ($('#qrMsg').textContent) $('#qrMsg').textContent = L.qr_hint;
